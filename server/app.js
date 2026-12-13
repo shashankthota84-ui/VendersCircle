@@ -40,7 +40,17 @@ app.use('/api', apiLimiter);
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true }));
 
-// Health check
+// Root & Health check
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    service: 'VendorCircle API',
+    status: 'running',
+    health: '/api/health',
+    docs: 'Use /api/* endpoints (e.g., /api/auth/login, /api/group-orders, /api/products)',
+  });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({
     success: true,
