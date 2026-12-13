@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #FAF8F0;
+    color: #1F2937;
+    overflow-x: hidden;
+  }
+
+  input[type='password']::-ms-reveal,
+  input[type='password']::-ms-clear {
+    display: none;
+  }
+}
+
+@layer components {
+  .vc-card {
+    @apply bg-white rounded-2xl border border-forest/10 shadow-soft transition-all duration-200;
+  }
+  .vc-card-hover {
+    @apply hover:-translate-y-0.5 hover:shadow-card hover:border-leaf/30;
+  }
+  .vc-input {
+    @apply w-full rounded-xl border border-forest/15 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-forest focus:outline-none focus:ring-2 focus:ring-leaf/25 transition;
+  }
+  .vc-glass {
+    @apply bg-white/85 backdrop-blur-md border border-white/60;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8DFC9;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4F8F52;
+}
