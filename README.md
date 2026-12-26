@@ -127,12 +127,14 @@ Every source file in this repository is tagged at Line 1 with its **Part number 
 | **Bids** | `PUT /api/bids/:id` | `supplier`, `admin` | Update pending bid |
 | **Bids** | `POST /api/bids/:id/accept` | `buyer` (creator), `admin` | Accept winning bid, reject others, create Order |
 | **Orders** | `GET /api/orders` | Protected (Any) | List role-scoped orders |
+| **Orders (Stream)** | `GET /api/orders/export` | Protected (Any) | Stream orders as CSV (`Readable` + `Transform` + `.pipe(res)`) |
 | **Orders** | `GET /api/orders/:id` | Protected (Any) | View order status & 6-stage `statusHistory` |
 | **Orders** | `PATCH /api/orders/:id/status` | `supplier`, `admin` | Advance status (`Order Created` → `Delivered`) |
 | **Reviews** | `POST /api/reviews` | `buyer`, `admin` | Rate delivered order & update supplier rating |
 | **Messages** | `GET /api/messages` & `POST /api/messages` | Protected (Any) | Buyer ↔ Supplier chat |
 | **Notifications** | `GET /api/notifications` | Protected (Any) | Fetch unread/read alerts |
 | **Admin** | `GET /api/admin/dashboard` | `admin` | Live MongoDB aggregations & chart series |
+| **Admin (fs/Buffer)** | `GET /api/admin/logs` | `admin` | Read error logs from disk via `fs.promises` + `Buffer` |
 | **Admin** | `PATCH /api/admin/suppliers/:id/verify` | `admin` | Approve/revoke supplier verification badge |
 | **Admin** | `PATCH /api/admin/users/:id/suspend` | `admin` | Suspend/reinstate user account |
 
@@ -246,6 +248,23 @@ Allowed values: `"Order Created"`, `"Supplier Confirmed"`, `"Processing"`, `"Pac
   "comment": "Fresh stock and punctual morning delivery!"
 }
 ```
+
+---
+
+## Course Syllabus Module Mapping (Modules 1 – 10)
+
+| Syllabus Module | Concepts Used | Exact Implementation in VendorCircle |
+| :--- | :--- | :--- |
+| **Module 1 – Node.js & Express Fundamentals** | HTTP server, methods, status codes, modular routing, `req`/`res` | [server.js](server/server.js), [app.js](server/app.js), `server/routes/*` |
+| **Module 2 – SQLite & Relational Concepts** | Schema & keys/references *(Note: implemented on MongoDB Atlas + Mongoose per Modules 8–10)* | ObjectId `ref` relations & indexes in `server/models/*` |
+| **Module 3 – RESTful API & Validation** | REST endpoints, `req.params`, `req.query`, JSON responses, validation | `server/controllers/*`, [ApiError.js](server/utils/ApiError.js) |
+| **Module 4 – Authentication & User Management** | Register/Login, `bcryptjs` hashing, JWT generation & verification | [authController.js](server/controllers/authController.js), [User.js](server/models/User.js) |
+| **Module 5 – Middleware, RBAC & Error Handling** | Custom middleware, `protect`, `requireRole`, error logging | [authMiddleware.js](server/middleware/authMiddleware.js), [loggerMiddleware.js](server/middleware/loggerMiddleware.js), [errorMiddleware.js](server/middleware/errorMiddleware.js) |
+| **Module 6 – File Handling & Async Operations** | `fs.promises`, `Buffer`, `async/await`, async error handling | [fileLogger.js](server/utils/fileLogger.js), `GET /api/admin/logs` |
+| **Module 7 – Streams & Data Processing** | `Readable`, `Transform`, `Writable` (`res`), `.pipe()`, `Buffer` | [streamExport.js](server/utils/streamExport.js), `GET /api/orders/export` |
+| **Module 8 – MongoDB & Node.js Integration** | MongoDB Atlas, Mongoose schemas, models, `connectDB` | [db.js](server/config/db.js), `server/models/*` |
+| **Module 9 – MongoDB CRUD & Queries** | CRUD, query params, filtering, case-insensitive `$regex`, `?sort=` | [productController.js](server/controllers/productController.js), [groupOrderController.js](server/controllers/groupOrderController.js) |
+| **Module 10 – Secure MongoDB APIs & Postman** | Protected MongoDB APIs, RBAC, Postman collection, automated tests | [VendorCircle.postman_collection.json](VendorCircle.postman_collection.json), [api.test.js](server/tests/api.test.js) |
 
 ---
 

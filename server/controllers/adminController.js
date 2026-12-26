@@ -6,6 +6,7 @@ const Order = require('../models/Order');
 const Bid = require('../models/Bid');
 const ApiError = require('../utils/ApiError');
 const { createAndEmitNotification } = require('../services/notificationService');
+const { readErrorLogs } = require('../utils/fileLogger');
 
 // GET /api/admin/dashboard
 const getDashboardStats = async (req, res, next) => {
@@ -273,6 +274,16 @@ const getCategories = async (req, res, next) => {
   }
 };
 
+// GET /api/admin/logs (Reads error.log using fs.promises + Buffer)
+const getErrorLogs = async (req, res, next) => {
+  try {
+    const logs = await readErrorLogs();
+    res.json({ success: true, count: logs.length, logs });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   getDashboardStats,
   listUsers,
@@ -283,4 +294,5 @@ module.exports = {
   listOrdersAdmin,
   listGroupOrdersAdmin,
   getCategories,
+  getErrorLogs,
 };

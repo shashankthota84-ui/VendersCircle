@@ -8,7 +8,7 @@ const { createAndEmitNotification } = require('../services/notificationService')
 // GET /api/group-orders
 const listGroupOrders = async (req, res, next) => {
   try {
-    const { search, category, status, location, mine, maxPrice } = req.query;
+    const { search, category, status, location, mine, maxPrice, sort } = req.query;
     const query = {};
 
     if (category && category !== 'All') {
@@ -49,10 +49,19 @@ const listGroupOrders = async (req, res, next) => {
       }
     }
 
+    const sortOption =
+      sort === 'price_asc'
+        ? { targetPrice: 1 }
+        : sort === 'price_desc'
+        ? { targetPrice: -1 }
+        : sort === 'deadline'
+        ? { deadline: 1 }
+        : { createdAt: -1 };
+
     const groupOrders = await GroupOrder.find(query)
       .populate('creatorId', 'name businessName businessType location rating')
       .populate('participants.userId', 'name businessName businessType location')
-      .sort({ createdAt: -1 });
+      .sort(sortOption);
 
     // Attach bid counts for quick marketplace badges
     const ids = groupOrders.map((g) => g._id);

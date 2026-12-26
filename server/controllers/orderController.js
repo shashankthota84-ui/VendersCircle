@@ -5,6 +5,7 @@ const GroupOrder = require('../models/GroupOrder');
 const User = require('../models/User');
 const ApiError = require('../utils/ApiError');
 const { createAndEmitNotification } = require('../services/notificationService');
+const { streamOrdersAsCsv } = require('../utils/streamExport');
 
 // GET /api/orders
 const listOrders = async (req, res, next) => {
@@ -157,8 +158,32 @@ const updateOrderStatus = async (req, res, next) => {
   }
 };
 
+// GET /api/orders/export (Streams orders as CSV using Node Readable + Transform streams)
+const exportOrdersCsv = async (req, res, next) => {
+  try {
+    const query = {};
+    if (req.user.role === 'buyer') {
+      const joinedGroups = await GroupOrder.find({
+        'participants.userId': req.user._id,
+      }).select('_id');
+      query.$or = [
+        { buyerId: req.user._id },
+        { groupOrderId: { $in: joinedGroups.map((g) => g._id) } },
+      ];
+    } else if (req.user.role === 'supplier') {
+      query.supplierId = req.user._id;
+    }
+
+    const orders = await Order.find(query).sort({ createdAt: -1 }).lean();
+    streamOrdersAsCsv(orders, res);
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   listOrders,
+  exportOrdersCsv,
   getOrderById,
   createOrder,
   updateOrderStatus,

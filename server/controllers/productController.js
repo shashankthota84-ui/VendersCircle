@@ -14,6 +14,7 @@ const listProducts = async (req, res, next) => {
       location,
       minRating,
       mine,
+      sort,
     } = req.query;
 
     const query = { isActive: true };
@@ -42,12 +43,15 @@ const listProducts = async (req, res, next) => {
       ];
     }
 
+    const sortOption =
+      sort === 'price_asc' ? { price: 1 } : sort === 'price_desc' ? { price: -1 } : { createdAt: -1 };
+
     let products = await Product.find(query)
       .populate(
         'supplierId',
         'name businessName location rating isVerified reliabilityScore completedOrders'
       )
-      .sort({ createdAt: -1 });
+      .sort(sortOption);
 
     // Optional post-populate filters for supplier location / rating
     if (location) {

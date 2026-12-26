@@ -260,6 +260,23 @@ const runTests = async () => {
     assert.strictEqual(verifySup.data.supplier.isVerified, true);
     console.log('✓ 10. Admin analytics & supplier verification verified');
 
+    // 11. Syllabus Modules 5, 6, 7, 9: Sorting, Stream CSV Export & File Error Logs
+    const sortedProds = await request('/products?sort=price_asc');
+    assert.strictEqual(sortedProds.status, 200);
+    assert(sortedProds.data.products[0].price <= sortedProds.data.products[1].price);
+
+    const csvRes = await fetch(`${baseUrl}/orders/export`, {
+      headers: { Authorization: `Bearer ${buyerToken}` },
+    });
+    assert.strictEqual(csvRes.status, 200);
+    const csvText = await csvRes.text();
+    assert(csvText.startsWith('OrderId,Product,'), 'CSV stream header verified');
+
+    const logsRes = await request('/admin/logs', { token: adminToken });
+    assert.strictEqual(logsRes.status, 200);
+    assert(Array.isArray(logsRes.data.logs));
+    console.log('✓ 11. Sorting, Node Stream CSV export, and fs/Buffer logs verified');
+
     console.log('\nALL VENDORCIRCLE MERN API TESTS PASSED SUCCESSFULLY!');
   } finally {
     await mongoose.disconnect();

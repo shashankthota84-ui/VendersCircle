@@ -11,6 +11,7 @@ const {
   listOrdersAdmin,
   listGroupOrdersAdmin,
   getCategories,
+  getErrorLogs,
 } = require('../controllers/adminController');
 const { protect, requireRole } = require('../middleware/authMiddleware');
 
@@ -25,5 +26,6 @@ router.get('/products', listProductsAdmin);
 router.get('/orders', listOrdersAdmin);
 router.get('/group-orders', listGroupOrdersAdmin);
 router.get('/categories', getCategories);
+router.get('/logs', getErrorLogs);
 
 module.exports = router;

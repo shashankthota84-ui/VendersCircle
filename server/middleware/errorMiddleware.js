@@ -1,4 +1,6 @@
 // Part 2 - Database Models, Middleware & Scoring Utilities
+const { logErrorToFile } = require('../utils/fileLogger');
+
 const notFound = (req, res, next) => {
   res.status(404).json({
     success: false,
@@ -31,8 +33,11 @@ const errorHandler = (err, req, res, next) => {
       .join('. ');
   }
 
-  if (process.env.NODE_ENV !== 'test' && statusCode >= 500) {
-    console.error('[Server Error]', err);
+  if (process.env.NODE_ENV !== 'test') {
+    logErrorToFile({ statusCode, message }, req);
+    if (statusCode >= 500) {
+      console.error('[Server Error]', err);
+    }
   }
 
   res.status(statusCode).json({
