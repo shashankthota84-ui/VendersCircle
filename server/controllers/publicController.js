@@ -3,12 +3,10 @@ const mongoose = require('mongoose');
 const User = require('../models/User');
 const GroupOrder = require('../models/GroupOrder');
 const Order = require('../models/Order');
-const Product = require('../models/Product');
 
 // GET /api/public/showcase
 const getPublicShowcase = async (req, res, next) => {
   try {
-    // If MongoDB is not connected (e.g., before Atlas URI is set), return empty live flag gracefully
     if (mongoose.connection.readyState !== 1) {
       return res.json({
         success: true,
@@ -18,23 +16,23 @@ const getPublicShowcase = async (req, res, next) => {
       });
     }
 
-    const [groupOrders, buyerCount, supplierCount, orders, supplierRatings] = await Promise.all([
+    const [groupOrders, buyerCount, suppliers, orders] = await Promise.all([
       GroupOrder.find({ status: { $in: ['open', 'bidding'] } })
         .populate('creatorId', 'businessName location')
         .sort({ createdAt: -1 })
         .limit(4),
       User.countDocuments({ role: 'buyer' }),
-      User.countDocuments({ role: 'supplier' }),
+      User.find({ role: 'supplier' }).select('rating'),
       Order.find().select('totalAmount'),
-      User.aggregate([
-        { $match: { role: 'supplier' } },
-        { $group: { _id: null, avgRating: { $avg: '$rating' } } },
-      ]),
     ]);
 
     const totalVolume = orders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
-    const avgSupplierRating = supplierRatings[0]?.avgRating
-      ? Number(supplierRatings[0].avgRating.toFixed(1))
+    const avgSupplierRating = suppliers.length
+      ? Number(
+          (
+            suppliers.reduce((sum, s) => sum + (s.rating || 0), 0) / suppliers.length
+          ).toFixed(1)
+        )
       : 4.8;
 
     res.json({
@@ -43,7 +41,7 @@ const getPublicShowcase = async (req, res, next) => {
       groupOrders,
       stats: {
         businesses: buyerCount,
-        suppliers: supplierCount,
+        suppliers: suppliers.length,
         totalVolume,
         avgRating: avgSupplierRating,
       },

@@ -3,7 +3,7 @@ const Bid = require('../models/Bid');
 const GroupOrder = require('../models/GroupOrder');
 const Order = require('../models/Order');
 const ApiError = require('../utils/ApiError');
-const { createAndEmitNotification } = require('../services/notificationService');
+const { createNotification } = require('../services/notificationService');
 
 // POST /api/bids
 const submitBid = async (req, res, next) => {
@@ -61,12 +61,6 @@ const submitBid = async (req, res, next) => {
       'name businessName location isVerified rating reliabilityScore completedOrders distanceKm'
     );
 
-    const io = req.app.get('io');
-    if (io) {
-      io.to(`group:${groupOrder._id}`).emit('bid:new', { groupOrderId: groupOrder._id, bid });
-      io.to(`user:${groupOrder.creatorId}`).emit('bid:new', { groupOrderId: groupOrder._id, bid });
-    }
-
     // Notify creator & participants
     const notifyIds = new Set([
       groupOrder.creatorId.toString(),
@@ -74,7 +68,7 @@ const submitBid = async (req, res, next) => {
     ]);
 
     for (const uid of notifyIds) {
-      await createAndEmitNotification(io, {
+      await createNotification({
         userId: uid,
         type: 'new_bid',
         title: 'New Bid Received',
@@ -216,17 +210,7 @@ const acceptBid = async (req, res, next) => {
       estimatedDeliveryDays: bid.deliveryDays,
     });
 
-    const io = req.app.get('io');
-    if (io) {
-      io.to(`group:${groupOrder._id}`).emit('bid:accepted', {
-        groupOrderId: groupOrder._id,
-        bidId: bid._id,
-        orderId: order._id,
-      });
-      io.to(`user:${bid.supplierId._id}`).emit('order:created', order);
-    }
-
-    await createAndEmitNotification(io, {
+    await createNotification({
       userId: bid.supplierId._id,
       type: 'bid_accepted',
       title: 'Supplier Selected — Bid Won!',

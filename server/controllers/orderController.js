@@ -4,7 +4,7 @@ const { ORDER_STATUSES } = require('../models/Order');
 const GroupOrder = require('../models/GroupOrder');
 const User = require('../models/User');
 const ApiError = require('../utils/ApiError');
-const { createAndEmitNotification } = require('../services/notificationService');
+const { createNotification } = require('../services/notificationService');
 const { streamOrdersAsCsv } = require('../utils/streamExport');
 
 // GET /api/orders
@@ -132,15 +132,7 @@ const updateOrderStatus = async (req, res, next) => {
     await order.populate('supplierId', 'name businessName location rating isVerified');
     await order.populate('buyerId', 'name businessName location');
 
-    const io = req.app.get('io');
-    if (io) {
-      io.to(`user:${order.buyerId._id}`).emit('order:statusUpdated', order);
-      if (order.groupOrderId) {
-        io.to(`group:${order.groupOrderId}`).emit('order:statusUpdated', order);
-      }
-    }
-
-    await createAndEmitNotification(io, {
+    await createNotification({
       userId: order.buyerId._id,
       type: 'order_status',
       title: `Order ${status}`,

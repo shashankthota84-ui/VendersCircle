@@ -1,8 +1,6 @@
 // Part 1 - Project Setup, Configuration & Seed Data
 const express = require('express');
 const cors = require('cors');
-const helmet = require('helmet');
-const { rateLimit } = require('express-rate-limit');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 const requestLogger = require('./middleware/loggerMiddleware');
 
@@ -20,13 +18,12 @@ const publicRoutes = require('./routes/publicRoutes');
 
 const app = express();
 
-// Security & CORS
+// CORS & Built-in Express Middlewares (Modules 1, 3, 5)
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
   .map((u) => u.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
-app.use(helmet({ crossOriginResourcePolicy: false }));
 app.use(
   cors({
     origin: (origin, callback) => {
@@ -39,19 +36,9 @@ app.use(
   })
 );
 
-// Rate limiting
-const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 500,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { success: false, message: 'Too many requests, please try again shortly.' },
-});
-
-app.use('/api', apiLimiter);
-app.use(requestLogger);
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true }));
+app.use(requestLogger);
 
 // Root & Health check
 app.get('/', (req, res) => {
@@ -86,7 +73,7 @@ app.use('/api/notifications', notificationRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/public', publicRoutes);
 
-// Error Handling
+// Error Handling (Module 5)
 app.use(notFound);
 app.use(errorHandler);
 

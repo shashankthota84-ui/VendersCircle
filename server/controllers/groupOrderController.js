@@ -3,7 +3,7 @@ const GroupOrder = require('../models/GroupOrder');
 const Bid = require('../models/Bid');
 const ApiError = require('../utils/ApiError');
 const { scoreBids } = require('../utils/scoring');
-const { createAndEmitNotification } = require('../services/notificationService');
+const { createNotification } = require('../services/notificationService');
 
 // GET /api/group-orders
 const listGroupOrders = async (req, res, next) => {
@@ -63,13 +63,14 @@ const listGroupOrders = async (req, res, next) => {
       .populate('participants.userId', 'name businessName businessType location')
       .sort(sortOption);
 
-    // Attach bid counts for quick marketplace badges
+    // Attach bid counts for quick marketplace badges using standard Mongoose find()
     const ids = groupOrders.map((g) => g._id);
-    const bidCounts = await Bid.aggregate([
-      { $match: { groupOrderId: { $in: ids } } },
-      { $group: { _id: '$groupOrderId', count: { $sum: 1 } } },
-    ]);
-    const bidMap = new Map(bidCounts.map((b) => [b._id.toString(), b.count]));
+    const allBids = await Bid.find({ groupOrderId: { $in: ids } }).select('groupOrderId');
+    const bidMap = new Map();
+    for (const b of allBids) {
+      const k = b.groupOrderId.toString();
+      bidMap.set(k, (bidMap.get(k) || 0) + 1);
+    }
 
     const enriched = groupOrders.map((g) => ({
       ...g.toObject(),
@@ -142,11 +143,6 @@ const createGroupOrder = async (req, res, next) => {
 
     await groupOrder.populate('creatorId', 'name businessName businessType location');
     await groupOrder.populate('participants.userId', 'name businessName businessType location');
-
-    const io = req.app.get('io');
-    if (io) {
-      io.emit('group:created', groupOrder);
-    }
 
     res.status(201).json({
       success: true,
@@ -239,16 +235,10 @@ const joinGroupOrder = async (req, res, next) => {
     await groupOrder.populate('creatorId', 'name businessName businessType location phone');
     await groupOrder.populate('participants.userId', 'name businessName businessType location');
 
-    const io = req.app.get('io');
-    if (io) {
-      io.to(`group:${groupOrder._id}`).emit('group:updated', groupOrder);
-      io.emit('group:updated', groupOrder);
-    }
-
     // Notify creator if joined by someone else
     if (groupOrder.creatorId._id.toString() !== req.user._id.toString()) {
       const pct = Math.min(100, Math.round((groupOrder.currentQuantity / groupOrder.targetQuantity) * 100));
-      await createAndEmitNotification(io, {
+      await createNotification({
         userId: groupOrder.creatorId._id,
         type: pct >= 85 ? 'group_almost_full' : 'group_joined',
         title: pct >= 85 ? 'Group Purchase Almost Full!' : 'New Business Joined Group',

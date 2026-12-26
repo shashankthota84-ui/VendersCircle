@@ -3,10 +3,8 @@ const assert = require('assert');
 const http = require('http');
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { Server } = require('socket.io');
 
 const app = require('../app');
-const setupSocket = require('../sockets/socketHandler');
 const { seedDatabase } = require('../seed/seedData');
 
 let mongod;
@@ -34,10 +32,6 @@ const runTests = async () => {
   await mongoose.connect(uri);
 
   server = http.createServer(app);
-  const io = new Server(server);
-  setupSocket(io);
-  app.set('io', io);
-
   await new Promise((resolve) => server.listen(0, resolve));
   const { port } = server.address();
   baseUrl = `http://127.0.0.1:${port}/api`;

@@ -36,22 +36,13 @@ const createReview = async (req, res, next) => {
     order.hasReviewed = true;
     await order.save();
 
-    // Recalculate supplier's average rating
-    const stats = await Review.aggregate([
-      { $match: { supplierId: order.supplierId } },
-      {
-        $group: {
-          _id: '$supplierId',
-          avgRating: { $avg: '$rating' },
-          count: { $sum: 1 },
-        },
-      },
-    ]);
-
-    if (stats.length > 0) {
+    // Recalculate supplier's average rating using standard Mongoose find()
+    const supplierReviews = await Review.find({ supplierId: order.supplierId }).select('rating');
+    if (supplierReviews.length > 0) {
+      const totalRating = supplierReviews.reduce((sum, r) => sum + r.rating, 0);
       await User.findByIdAndUpdate(order.supplierId, {
-        rating: Number(stats[0].avgRating.toFixed(1)),
-        reviewCount: stats[0].count,
+        rating: Number((totalRating / supplierReviews.length).toFixed(1)),
+        reviewCount: supplierReviews.length,
       });
     }
 

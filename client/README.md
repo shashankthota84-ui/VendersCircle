@@ -11,7 +11,7 @@ This folder contains the **React.js + Vite + Tailwind CSS** Single Page Applicat
 - **Part 4 — Core Hooks, Contexts & Reusable Components (`src/services/`, `src/context/`, `src/layouts/`, `src/components/`)**
   - `api.js`: Axios instance that automatically injects `Authorization: Bearer <token>` from `localStorage`.
   - `AuthContext.jsx`: Login, register, profile update, role-based dashboard redirect.
-  - `SocketContext.jsx`: Connects Socket.IO client, tracks online users, and displays live Sonner toast alerts.
+  - `SocketContext.jsx`: Polls `/api/notifications` via Axios and manages unread badges and notification reads.
   - 23 reusable components (`Modal`, `ConfirmDialog`, `BidCard`, `OrderTimeline`, `ChatWindow`, `NotificationDropdown`, etc.).
 - **Part 5 — Public, Auth & Buyer Marketplace Pages (`src/App.jsx`, `src/pages/*`, `src/pages/buyer/*`)**
   - Landing page, Auth pages, Marketplace with debounced search & filters, Group Purchase detail page with live Bid Comparison, Order Tracking, Chat, Reviews, Notifications, and Profile.

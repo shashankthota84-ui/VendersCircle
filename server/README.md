@@ -1,6 +1,6 @@
 # VendorCircle Backend (`server/`) — Reading Material
 
-This folder powers the **Node.js + Express.js + Mongoose + MongoDB Atlas + Socket.IO** backend of VendorCircle.
+This folder powers the **Node.js + Express.js + Mongoose + MongoDB Atlas** backend of VendorCircle using strictly Modules 1–10 concepts.
 
 ---
 
@@ -8,8 +8,8 @@ This folder powers the **Node.js + Express.js + Mongoose + MongoDB Atlas + Socke
 
 - **Part 1 — Setup & Database (`config/db.js`, `app.js`, `server.js`, `seed/seedData.js`, `tests/api.test.js`)**
   - Connects to MongoDB Atlas using `MONGO_URI` from `.env` (with `dns.setServers(['8.8.8.8', '1.1.1.1'])` for Windows SRV resolution).
-  - Configures `helmet`, multi-origin `cors`, `express-rate-limit`, JSON body parsing, and mounts all `/api/*` routes.
-  - Starts HTTP + Socket.IO on `PORT` (default `5000`).
+  - Configures `cors`, JSON/URL-encoded body parsing, `requestLogger`, and mounts all `/api/*` routes.
+  - Starts the Node `http` + Express server on `PORT` (default `5000`).
 - **Part 2 — Models, Middleware & Utilities (`models/*`, `middleware/*`, `utils/*`)**
   - **8 Mongoose Models**: `User`, `Product`, `GroupOrder`, `Bid`, `Order`, `Review`, `Message`, `Notification`.
   - **`authMiddleware.js`**: `protect` (verifies Bearer JWT, attaches `req.user` without password), `optionalAuth`, and `requireRole(...roles)`.
@@ -20,8 +20,8 @@ This folder powers the **Node.js + Express.js + Mongoose + MongoDB Atlas + Socke
   - **`utils/scoring.js`**: Weighted bid scorer (Price 40%, Delivery 20%, Rating 20%, Reliability 10%, Distance 10%).
 - **Part 3 — Controllers & Routes (`controllers/*`, `routes/*`)**
   - Keeps route files thin and places all validation, Mongoose queries, and Socket.IO broadcasts inside `controllers/`.
-- **Part 4 — Realtime Services (`sockets/socketHandler.js`, `services/notificationService.js`)**
-  - Manages JWT-authenticated Socket.IO rooms (`user:<id>`, `group:<id>`), online presence, typing indicators, and persistent MongoDB notifications.
+- **Part 4 — Notification Service (`services/notificationService.js`)**
+  - Saves persistent MongoDB notifications (`Notification.create`) when bids, orders, messages, or verifications occur.
 
 ---
 

@@ -6,8 +6,8 @@
 
 ## Tech Stack (Strict MERN)
 
-- **Frontend:** React.js + Vite, Tailwind CSS, React Router, Axios, Lucide React, Socket.IO Client, Recharts, Sonner, Framer Motion
-- **Backend:** Node.js + Express.js, Socket.IO, JWT + bcryptjs, Helmet, CORS, Express Rate Limit, dotenv
+- **Frontend:** React.js + Vite, Tailwind CSS, React Router, Axios, Lucide React, Recharts, Sonner, Framer Motion
+- **Backend:** Node.js + Express.js, JWT + bcryptjs, dotenv, cors, built-in `http`, `fs`, `Buffer`, `stream`
 - **Database:** MongoDB Atlas via Mongoose ODM
 
 ---
@@ -21,7 +21,7 @@ Every source file in this repository is tagged at Line 1 with its **Part number 
 | **Part 1** | **Project Setup, Configuration & Seed Data** | Server bootstrap, Express app, MongoDB Atlas connection, seed script, API tests, Vite/Tailwind setup | [server.js](server/server.js), [app.js](server/app.js), [db.js](server/config/db.js), [seedData.js](server/seed/seedData.js), [api.test.js](server/tests/api.test.js), [index.css](client/src/index.css) |
 | **Part 2** | **Database Models, Middleware & Scoring Utilities** | 8 Mongoose schemas, JWT/RBAC middleware, global error handler, weighted supplier scoring algorithm | `server/models/*`, [authMiddleware.js](server/middleware/authMiddleware.js), [errorMiddleware.js](server/middleware/errorMiddleware.js), [scoring.js](server/utils/scoring.js) |
 | **Part 3** | **Backend Controllers & REST API Routes** | Modular business logic and Express REST endpoints for auth, products, groups, bids, orders, reviews, chat, admin | `server/controllers/*`, `server/routes/*` |
-| **Part 4** | **Realtime Socket.IO & Frontend Core UI Kit** | Socket.IO server & client contexts, notification service, Axios client, AuthContext, layout & 23 reusable UI components | [socketHandler.js](server/sockets/socketHandler.js), [notificationService.js](server/services/notificationService.js), `client/src/components/*`, `client/src/context/*` |
+| **Part 4** | **Notifications & Frontend Core UI Kit** | MongoDB notification service, Axios client, AuthContext, layout & 23 reusable UI components | [notificationService.js](server/services/notificationService.js), `client/src/components/*`, `client/src/context/*` |
 | **Part 5** | **Public, Auth & Buyer Marketplace Pages** | App router, Landing page, Login/Register/Reset, Buyer Dashboard, Marketplace, Group Order Detail + Bid Comparison, Orders, Chat | [App.jsx](client/src/App.jsx), [LandingPage.jsx](client/src/pages/LandingPage.jsx), [GroupOrderDetailPage.jsx](client/src/pages/GroupOrderDetailPage.jsx), [BuyerDashboard.jsx](client/src/pages/buyer/BuyerDashboard.jsx) |
 | **Part 6** | **Supplier Portal & Admin Governance Pages** | Supplier dashboard, product CRUD, opportunities, bids, order status updates, analytics, Admin dashboard & moderation | `client/src/pages/supplier/*`, `client/src/pages/admin/*` |
 
@@ -292,8 +292,8 @@ Allowed values: `"Order Created"`, `"Supplier Confirmed"`, `"Processing"`, `"Pac
    4) A new `Order` document is created with `Order Created` in `statusHistory`.
    5) A persistent `Notification` is saved and emitted to the supplier via Socket.IO.
 
-7. **How are realtime features implemented with Socket.IO?**
-   [socketHandler.js](server/sockets/socketHandler.js) authenticates socket handshakes via JWT, puts each user into a private room (`user:<userId>`), tracks online user IDs, and supports group rooms (`group:<groupOrderId>`). Controllers emit events (`bid:new`, `group:updated`, `order:statusUpdated`, `message:new`, `notification:new`) so the React UI updates without page refresh.
+7. **How does the notification & messaging system work?**
+   Every bid submission, bid acceptance, order status update, or chat message saves a `Notification` or `Message` document in MongoDB via Mongoose (`createNotification` in [notificationService.js](server/services/notificationService.js)), and the frontend polls REST endpoints (`/api/notifications` and `/api/messages`) cleanly with Axios.
 
 8. **Why did MongoDB Atlas throw `querySrv ECONNREFUSED` on Windows and how did you fix it?**
    Node.js uses `c-ares` for DNS SRV lookups (`mongodb+srv://`), which can fail against local Windows DNS resolvers. Calling `dns.setServers(['8.8.8.8', '1.1.1.1'])` in [db.js](server/config/db.js) before `mongoose.connect()` resolves the Atlas shard records reliably.

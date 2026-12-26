@@ -5,7 +5,7 @@ const GroupOrder = require('../models/GroupOrder');
 const Order = require('../models/Order');
 const Bid = require('../models/Bid');
 const ApiError = require('../utils/ApiError');
-const { createAndEmitNotification } = require('../services/notificationService');
+const { createNotification } = require('../services/notificationService');
 const { readErrorLogs } = require('../utils/fileLogger');
 
 // GET /api/admin/dashboard
@@ -191,9 +191,8 @@ const verifySupplier = async (req, res, next) => {
     supplier.isVerified = req.body.isVerified !== undefined ? Boolean(req.body.isVerified) : !supplier.isVerified;
     await supplier.save();
 
-    const io = req.app.get('io');
     if (supplier.isVerified) {
-      await createAndEmitNotification(io, {
+      await createNotification({
         userId: supplier._id,
         type: 'supplier_verified',
         title: 'Supplier Verification Completed',
@@ -256,19 +255,24 @@ const listGroupOrdersAdmin = async (req, res, next) => {
 // GET /api/admin/categories
 const getCategories = async (req, res, next) => {
   try {
-    const categories = await Product.aggregate([
-      { $group: { _id: '$category', productCount: { $sum: 1 }, avgPrice: { $avg: '$price' } } },
-      { $sort: { productCount: -1 } },
-    ]);
+    const products = await Product.find().select('category price');
+    const map = new Map();
+    for (const p of products) {
+      const cur = map.get(p.category) || { name: p.category, productCount: 0, totalPrice: 0 };
+      cur.productCount += 1;
+      cur.totalPrice += p.price || 0;
+      map.set(p.category, cur);
+    }
 
-    res.json({
-      success: true,
-      categories: categories.map((c) => ({
-        name: c._id,
+    const categories = Array.from(map.values())
+      .map((c) => ({
+        name: c.name,
         productCount: c.productCount,
-        avgPrice: Math.round(c.avgPrice || 0),
-      })),
-    });
+        avgPrice: Math.round(c.totalPrice / c.productCount),
+      }))
+      .sort((a, b) => b.productCount - a.productCount);
+
+    res.json({ success: true, categories });
   } catch (error) {
     next(error);
   }

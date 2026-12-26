@@ -26,16 +26,19 @@ export default function ChatWindow({ peer, groupOrderId = null }) {
   useEffect(() => {
     if (!peerId) return;
     let active = true;
-    (async () => {
+    const loadMessages = async () => {
       try {
         const { data } = await api.get('/messages', { params: { peerId } });
         if (active) setMessages(data.messages || []);
       } catch (err) {
-        toast.error(err.message);
+        if (active) toast.error(err.message);
       }
-    })();
+    };
+    loadMessages();
+    const timer = setInterval(loadMessages, 5000);
     return () => {
       active = false;
+      clearInterval(timer);
     };
   }, [peerId]);
 

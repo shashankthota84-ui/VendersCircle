@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const Message = require('../models/Message');
 const User = require('../models/User');
 const ApiError = require('../utils/ApiError');
-const { createAndEmitNotification } = require('../services/notificationService');
+const { createNotification } = require('../services/notificationService');
 
 // GET /api/messages/conversations
 const getConversations = async (req, res, next) => {
@@ -132,13 +132,7 @@ const sendMessage = async (req, res, next) => {
     await msg.populate('senderId', 'name businessName role');
     await msg.populate('receiverId', 'name businessName role');
 
-    const io = req.app.get('io');
-    if (io) {
-      io.to(`user:${receiverId}`).emit('message:new', msg);
-      io.to(`user:${req.user._id}`).emit('message:new', msg);
-    }
-
-    await createAndEmitNotification(io, {
+    await createNotification({
       userId: receiverId,
       type: 'new_message',
       title: 'New Message',
