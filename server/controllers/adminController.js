@@ -1,3 +1,4 @@
+// Part 3 - Backend Controllers & REST API Routes
 const User = require('../models/User');
 const Product = require('../models/Product');
 const GroupOrder = require('../models/GroupOrder');

@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 const Notification = require('../models/Notification');
 
 /**

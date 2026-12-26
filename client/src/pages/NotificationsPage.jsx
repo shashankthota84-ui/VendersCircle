@@ -1,3 +1,4 @@
+// Part 5 - Public, Auth & Buyer Marketplace Pages
 import { useNavigate } from 'react-router-dom';
 import { Bell, CheckCheck } from 'lucide-react';
 import DashboardLayout from '../layouts/DashboardLayout';

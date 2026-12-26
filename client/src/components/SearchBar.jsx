@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 import { Search, X } from 'lucide-react';
 
 export default function SearchBar({

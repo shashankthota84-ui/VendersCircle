@@ -1,3 +1,4 @@
+// Part 3 - Backend Controllers & REST API Routes
 const Product = require('../models/Product');
 const ApiError = require('../utils/ApiError');
 

@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import api from '../services/api';
 

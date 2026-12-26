@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 import { Link } from 'react-router-dom';
 
 export default function BrandLogo({ showTagline = false, to = '/', size = 'md', dark = false }) {

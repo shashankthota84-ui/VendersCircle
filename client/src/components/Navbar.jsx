@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, ArrowRight } from 'lucide-react';

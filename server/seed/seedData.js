@@ -1,3 +1,4 @@
+// Part 1 - Project Setup, Configuration & Seed Data
 require('dotenv').config({ path: require('path').join(__dirname, '../.env') });
 const bcrypt = require('bcryptjs');
 const connectDB = require('../config/db');

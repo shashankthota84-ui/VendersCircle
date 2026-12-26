@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 import { useState, useEffect, useRef } from 'react';
 import { Send, CheckCheck, ShieldCheck } from 'lucide-react';
 import Avatar from './Avatar';

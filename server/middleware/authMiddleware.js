@@ -1,3 +1,4 @@
+// Part 2 - Database Models, Middleware & Scoring Utilities
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const ApiError = require('../utils/ApiError');

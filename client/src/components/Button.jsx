@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 import { Loader2 } from 'lucide-react';
 
 const VARIANTS = {

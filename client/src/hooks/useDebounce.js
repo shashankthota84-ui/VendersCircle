@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 import { useState, useEffect } from 'react';
 
 export function useDebounce(value, delay = 300) {

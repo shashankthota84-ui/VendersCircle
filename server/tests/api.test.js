@@ -1,3 +1,4 @@
+// Part 1 - Project Setup, Configuration & Seed Data
 const assert = require('assert');
 const http = require('http');
 const mongoose = require('mongoose');

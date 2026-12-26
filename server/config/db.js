@@ -1,3 +1,4 @@
+// Part 1 - Project Setup, Configuration & Seed Data
 const mongoose = require('mongoose');
 const dns = require('dns');
 

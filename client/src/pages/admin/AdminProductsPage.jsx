@@ -1,3 +1,4 @@
+// Part 6 - Supplier Portal & Admin Governance Pages
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import DashboardLayout from '../../layouts/DashboardLayout';

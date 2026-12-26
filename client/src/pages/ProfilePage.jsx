@@ -1,3 +1,4 @@
+// Part 5 - Public, Auth & Buyer Marketplace Pages
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { ShieldCheck } from 'lucide-react';

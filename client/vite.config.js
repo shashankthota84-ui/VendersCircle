@@ -1,3 +1,4 @@
+// Part 1 - Project Setup, Configuration & Seed Data
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 

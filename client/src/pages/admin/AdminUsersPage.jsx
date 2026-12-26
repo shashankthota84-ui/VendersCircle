@@ -1,3 +1,4 @@
+// Part 6 - Supplier Portal & Admin Governance Pages
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';

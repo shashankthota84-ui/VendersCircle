@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 import { Award, Clock, MapPin, ShieldCheck, Star, Truck } from 'lucide-react';
 import Card from './Card';
 import Badge from './Badge';

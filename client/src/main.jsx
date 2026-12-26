@@ -1,3 +1,4 @@
+// Part 1 - Project Setup, Configuration & Seed Data
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';

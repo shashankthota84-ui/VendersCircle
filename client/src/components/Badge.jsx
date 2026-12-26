@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 const TONES = {
   green: 'bg-mint text-forest-dark border-leaf/25',
   forest: 'bg-forest text-white border-forest-dark',

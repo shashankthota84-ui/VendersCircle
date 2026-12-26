@@ -1,3 +1,4 @@
+// Part 6 - Supplier Portal & Admin Governance Pages
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import DashboardLayout from '../../layouts/DashboardLayout';

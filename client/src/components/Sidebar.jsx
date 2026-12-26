@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard,

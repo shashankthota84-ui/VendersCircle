@@ -1,3 +1,4 @@
+// Part 5 - Public, Auth & Buyer Marketplace Pages
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { MessageSquare } from 'lucide-react';

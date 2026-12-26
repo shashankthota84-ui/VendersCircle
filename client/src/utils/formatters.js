@@ -1,3 +1,4 @@
+// Part 1 - Project Setup, Configuration & Seed Data
 export const CATEGORIES = [
   'All',
   'Grains & Pulses',

@@ -1,3 +1,4 @@
+// Part 3 - Backend Controllers & REST API Routes
 const Order = require('../models/Order');
 const { ORDER_STATUSES } = require('../models/Order');
 const GroupOrder = require('../models/GroupOrder');
@@ -138,10 +139,9 @@ const updateOrderStatus = async (req, res, next) => {
       }
     }
 
-    const notifType = status === 'Shipped' || status === 'Delivered' ? 'order_status' : 'order_status';
     await createAndEmitNotification(io, {
       userId: order.buyerId._id,
-      type: notifType,
+      type: 'order_status',
       title: `Order ${status}`,
       message: `Your order for ${order.items?.[0]?.product || 'items'} is now "${status}".`,
       link: `/orders/${order._id}`,

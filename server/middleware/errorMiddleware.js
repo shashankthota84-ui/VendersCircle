@@ -1,3 +1,4 @@
+// Part 2 - Database Models, Middleware & Scoring Utilities
 const notFound = (req, res, next) => {
   res.status(404).json({
     success: false,

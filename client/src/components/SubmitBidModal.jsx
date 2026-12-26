@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import Modal from './Modal';

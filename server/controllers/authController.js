@@ -1,3 +1,4 @@
+// Part 3 - Backend Controllers & REST API Routes
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');

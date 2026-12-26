@@ -1,3 +1,4 @@
+// Part 2 - Database Models, Middleware & Scoring Utilities
 class ApiError extends Error {
   constructor(statusCode, message) {
     super(message);

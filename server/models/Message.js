@@ -1,3 +1,4 @@
+// Part 2 - Database Models, Middleware & Scoring Utilities
 const mongoose = require('mongoose');
 
 const messageSchema = new mongoose.Schema(

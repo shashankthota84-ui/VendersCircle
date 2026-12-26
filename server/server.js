@@ -1,3 +1,4 @@
+// Part 1 - Project Setup, Configuration & Seed Data
 require('dotenv').config();
 const http = require('http');
 const { Server } = require('socket.io');
@@ -14,10 +15,15 @@ const startServer = async () => {
     console.error('[Server] Starting without live MongoDB connection:', err.message);
   }
 
+  const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+    .split(',')
+    .map((u) => u.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
   const server = http.createServer(app);
   const io = new Server(server, {
     cors: {
-      origin: process.env.CLIENT_URL || 'http://localhost:5173',
+      origin: allowedOrigins,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
       credentials: true,
     },

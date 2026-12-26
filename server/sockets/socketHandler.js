@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 const jwt = require('jsonwebtoken');
 
 const onlineUsers = new Map(); // userId -> Set<socketId>

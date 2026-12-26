@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 import { Link } from 'react-router-dom';
 import { Clock, MapPin, Users, Gavel } from 'lucide-react';
 import Card from './Card';
@@ -15,10 +16,6 @@ const STATUS_TONE = {
 };
 
 export default function GroupOrderCard({ group, actionLabel = 'View Group', onAction }) {
-  const pct = group.targetQuantity
-    ? Math.min(100, Math.round((group.currentQuantity / group.targetQuantity) * 100))
-    : 0;
-
   return (
     <Card hover padding="p-0" className="overflow-hidden flex flex-col justify-between">
       <div>

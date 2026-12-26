@@ -1,3 +1,4 @@
+// Part 1 - Project Setup, Configuration & Seed Data
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -19,10 +20,20 @@ const publicRoutes = require('./routes/publicRoutes');
 const app = express();
 
 // Security & CORS
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((u) => u.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 app.use(helmet({ crossOriginResourcePolicy: false }));
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
+        return callback(null, true);
+      }
+      return callback(new Error('Not allowed by CORS'));
+    },
     credentials: true,
   })
 );

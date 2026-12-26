@@ -1,3 +1,4 @@
+// Part 3 - Backend Controllers & REST API Routes
 const Notification = require('../models/Notification');
 const ApiError = require('../utils/ApiError');
 

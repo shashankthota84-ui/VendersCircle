@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 import { getInitials } from '../utils/formatters';
 
 export default function Avatar({ name, src, size = 'md', online = false }) {

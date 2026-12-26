@@ -1,3 +1,4 @@
+// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
 import { Link } from 'react-router-dom';
 import { MapPin, PackageCheck, ShieldCheck, Star, Truck } from 'lucide-react';
 import Card from './Card';

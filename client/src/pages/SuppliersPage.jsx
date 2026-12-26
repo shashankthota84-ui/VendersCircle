@@ -1,3 +1,4 @@
+// Part 5 - Public, Auth & Buyer Marketplace Pages
 import { useEffect, useState } from 'react';
 import { Truck } from 'lucide-react';
 import Navbar from '../components/Navbar';

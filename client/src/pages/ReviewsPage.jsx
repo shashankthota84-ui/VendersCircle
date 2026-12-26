@@ -1,3 +1,4 @@
+// Part 5 - Public, Auth & Buyer Marketplace Pages
 import { useEffect, useState } from 'react';
 import { Star } from 'lucide-react';
 import DashboardLayout from '../layouts/DashboardLayout';

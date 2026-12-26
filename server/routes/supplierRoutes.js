@@ -1,3 +1,4 @@
+// Part 3 - Backend Controllers & REST API Routes
 const express = require('express');
 const router = express.Router();
 const { listSuppliers, getSupplierById } = require('../controllers/authController');
