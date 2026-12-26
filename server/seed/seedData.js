@@ -1,4 +1,4 @@
-// Part 1 - Project Setup, Configuration & Seed Data
+// Part 1 - Server Setup, Configuration & Error Handling
 require('dotenv').config({ path: require('path').join(__dirname, '../.env') });
 const bcrypt = require('bcryptjs');
 const connectDB = require('../config/db');

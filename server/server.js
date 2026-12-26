@@ -1,4 +1,4 @@
-// Part 1 - Project Setup, Configuration & Seed Data
+// Part 1 - Server Setup, Configuration & Error Handling
 require('dotenv').config();
 const http = require('http');
 const app = require('./app');

@@ -1,4 +1,4 @@
-// Part 6 - Supplier Portal & Admin Governance Pages
+// Part 6 - Order Management, Admin & Real-time Communication
 import { useEffect, useState } from 'react';
 import {
   AreaChart,

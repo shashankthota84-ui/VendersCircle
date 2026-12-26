@@ -1,4 +1,4 @@
-// Part 3 - Backend Controllers & REST API Routes
+// Part 2 - Product CRUD APIs & MongoDB Integration
 const express = require('express');
 const router = express.Router();
 const {

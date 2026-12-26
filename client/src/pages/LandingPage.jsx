@@ -1,4 +1,4 @@
-// Part 5 - Public, Auth & Buyer Marketplace Pages
+// Part 1 - Server Setup, Configuration & Error Handling
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {

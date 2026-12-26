@@ -1,4 +1,4 @@
-// Part 3 - Backend Controllers & REST API Routes
+// Part 3 - Authentication, JWT & Authorization
 const express = require('express');
 const router = express.Router();
 const {

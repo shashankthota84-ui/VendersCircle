@@ -1,4 +1,4 @@
-// Part 2 - Database Models, Middleware & Scoring Utilities
+// Part 1 - Server Setup, Configuration & Error Handling
 class ApiError extends Error {
   constructor(statusCode, message) {
     super(message);

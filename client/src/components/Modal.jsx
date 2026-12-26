@@ -1,4 +1,4 @@
-// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
+// Part 1 - Server Setup, Configuration & Error Handling
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';

@@ -1,4 +1,4 @@
-// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
+// Part 1 - Server Setup, Configuration & Error Handling
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Menu, Search } from 'lucide-react';

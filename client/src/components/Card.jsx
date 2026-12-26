@@ -1,4 +1,4 @@
-// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
+// Part 1 - Server Setup, Configuration & Error Handling
 export default function Card({ children, hover = false, className = '', padding = 'p-5', ...props }) {
   return (
     <div

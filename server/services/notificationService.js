@@ -1,4 +1,4 @@
-// Part 4 - Notifications & Frontend Core UI Kit
+// Part 6 - Order Management, Admin & Real-time Communication
 const Notification = require('../models/Notification');
 
 /**

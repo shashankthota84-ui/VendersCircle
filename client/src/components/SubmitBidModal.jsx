@@ -1,4 +1,4 @@
-// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
+// Part 5 - Supplier Bidding & Scoring Algorithm
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import Modal from './Modal';

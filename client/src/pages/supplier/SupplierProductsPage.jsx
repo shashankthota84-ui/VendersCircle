@@ -1,4 +1,4 @@
-// Part 6 - Supplier Portal & Admin Governance Pages
+// Part 2 - Product CRUD APIs & MongoDB Integration
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Package, Plus } from 'lucide-react';

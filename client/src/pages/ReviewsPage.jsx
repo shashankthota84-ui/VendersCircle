@@ -1,4 +1,4 @@
-// Part 5 - Public, Auth & Buyer Marketplace Pages
+// Part 6 - Order Management, Admin & Real-time Communication
 import { useEffect, useState } from 'react';
 import { Star } from 'lucide-react';
 import DashboardLayout from '../layouts/DashboardLayout';

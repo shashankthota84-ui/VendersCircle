@@ -1,4 +1,4 @@
-// Part 2 - Database Models, Middleware & Scoring Utilities
+// Part 4 - Group Order Management
 const mongoose = require('mongoose');
 
 const participantSchema = new mongoose.Schema(

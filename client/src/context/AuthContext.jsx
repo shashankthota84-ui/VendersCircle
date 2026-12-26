@@ -1,4 +1,4 @@
-// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
+// Part 3 - Authentication, JWT & Authorization
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import api from '../services/api';
 

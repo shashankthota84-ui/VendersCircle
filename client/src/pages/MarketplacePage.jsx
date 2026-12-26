@@ -1,4 +1,4 @@
-// Part 5 - Public, Auth & Buyer Marketplace Pages
+// Part 2 - Product CRUD APIs & MongoDB Integration
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Filter, Plus, Sprout } from 'lucide-react';

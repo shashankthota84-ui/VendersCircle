@@ -1,4 +1,4 @@
-// Part 2 - Database Models, Middleware & Scoring Utilities
+// Part 1 - Server Setup, Configuration & Error Handling
 const { logErrorToFile } = require('../utils/fileLogger');
 
 const notFound = (req, res, next) => {

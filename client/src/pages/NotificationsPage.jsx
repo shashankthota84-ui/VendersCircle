@@ -1,4 +1,4 @@
-// Part 5 - Public, Auth & Buyer Marketplace Pages
+// Part 6 - Order Management, Admin & Real-time Communication
 import { useNavigate } from 'react-router-dom';
 import { Bell, CheckCheck } from 'lucide-react';
 import DashboardLayout from '../layouts/DashboardLayout';

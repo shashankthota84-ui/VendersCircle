@@ -1,4 +1,4 @@
-// Part 1 - Project Setup, Configuration & Seed Data
+// Part 1 - Server Setup, Configuration & Error Handling
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],

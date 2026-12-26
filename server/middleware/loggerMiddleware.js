@@ -1,4 +1,4 @@
-// Part 2 - Database Models, Middleware & Scoring Utilities
+// Part 1 - Server Setup, Configuration & Error Handling
 // Covers Module 5 (Custom Middleware & Middleware Execution Flow)
 const requestLogger = (req, res, next) => {
   const start = Date.now();

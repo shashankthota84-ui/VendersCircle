@@ -1,4 +1,4 @@
-// Part 5 - Public, Auth & Buyer Marketplace Pages
+// Part 3 - Authentication, JWT & Authorization
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { ShieldCheck } from 'lucide-react';

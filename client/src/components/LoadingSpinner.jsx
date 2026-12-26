@@ -1,4 +1,4 @@
-// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
+// Part 1 - Server Setup, Configuration & Error Handling
 import { Sprout } from 'lucide-react';
 
 export default function LoadingSpinner({ label = 'Growing your marketplace view...' }) {

@@ -1,4 +1,4 @@
-// Part 3 - Backend Controllers & REST API Routes
+// Part 2 - Product CRUD APIs & MongoDB Integration
 const Product = require('../models/Product');
 const ApiError = require('../utils/ApiError');
 

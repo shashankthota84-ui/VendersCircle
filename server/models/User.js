@@ -1,4 +1,4 @@
-// Part 2 - Database Models, Middleware & Scoring Utilities
+// Part 3 - Authentication, JWT & Authorization
 const mongoose = require('mongoose');
 
 const userSchema = new mongoose.Schema(

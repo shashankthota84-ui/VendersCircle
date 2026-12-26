@@ -1,4 +1,4 @@
-// Part 2 - Database Models, Middleware & Scoring Utilities
+// Part 2 - Product CRUD APIs & MongoDB Integration
 const mongoose = require('mongoose');
 
 const productSchema = new mongoose.Schema(

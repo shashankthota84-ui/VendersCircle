@@ -1,4 +1,4 @@
-// Part 3 - Backend Controllers & REST API Routes
+// Part 6 - Order Management, Admin & Real-time Communication
 const express = require('express');
 const router = express.Router();
 const { createReview, getMyReviews } = require('../controllers/reviewController');

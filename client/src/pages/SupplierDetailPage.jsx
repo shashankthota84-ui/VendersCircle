@@ -1,4 +1,4 @@
-// Part 5 - Public, Auth & Buyer Marketplace Pages
+// Part 3 - Authentication, JWT & Authorization
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { MapPin, MessageSquare, PackageCheck, ShieldCheck, Star, Truck } from 'lucide-react';

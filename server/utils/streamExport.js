@@ -1,4 +1,4 @@
-// Part 2 - Database Models, Middleware & Scoring Utilities
+// Part 6 - Order Management, Admin & Real-time Communication
 // Covers Module 7 (Readable, Writable, Transform Streams, Buffer & Stream Piping)
 const { Readable, Transform } = require('stream');
 

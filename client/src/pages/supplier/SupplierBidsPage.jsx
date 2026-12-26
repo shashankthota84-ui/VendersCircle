@@ -1,4 +1,4 @@
-// Part 6 - Supplier Portal & Admin Governance Pages
+// Part 5 - Supplier Bidding & Scoring Algorithm
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';

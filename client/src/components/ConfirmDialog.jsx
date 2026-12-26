@@ -1,4 +1,4 @@
-// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
+// Part 1 - Server Setup, Configuration & Error Handling
 import Modal from './Modal';
 import Button from './Button';
 import { AlertTriangle } from 'lucide-react';

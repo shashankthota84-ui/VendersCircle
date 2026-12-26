@@ -1,4 +1,4 @@
-// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
+// Part 4 - Group Order Management
 import { Link } from 'react-router-dom';
 import { Clock, MapPin, Users, Gavel } from 'lucide-react';
 import Card from './Card';

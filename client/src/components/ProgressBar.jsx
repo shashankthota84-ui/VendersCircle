@@ -1,4 +1,4 @@
-// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
+// Part 1 - Server Setup, Configuration & Error Handling
 export default function ProgressBar({ value = 0, max = 100, showLabel = false, height = 'h-2.5' }) {
   const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
 

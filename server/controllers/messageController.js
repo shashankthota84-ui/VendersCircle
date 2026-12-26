@@ -1,4 +1,4 @@
-// Part 3 - Backend Controllers & REST API Routes
+// Part 6 - Order Management, Admin & Real-time Communication
 const mongoose = require('mongoose');
 const Message = require('../models/Message');
 const User = require('../models/User');

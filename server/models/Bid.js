@@ -1,4 +1,4 @@
-// Part 2 - Database Models, Middleware & Scoring Utilities
+// Part 5 - Supplier Bidding & Scoring Algorithm
 const mongoose = require('mongoose');
 
 const bidSchema = new mongoose.Schema(

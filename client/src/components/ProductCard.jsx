@@ -1,4 +1,4 @@
-// Part 4 - Realtime Socket.IO & Frontend Core UI Kit
+// Part 2 - Product CRUD APIs & MongoDB Integration
 import { MapPin, Package, ShieldCheck, Star } from 'lucide-react';
 import Card from './Card';
 import Badge from './Badge';

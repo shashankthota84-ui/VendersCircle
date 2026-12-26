@@ -1,4 +1,4 @@
-// Part 2 - Database Models, Middleware & Scoring Utilities
+// Part 1 - Server Setup, Configuration & Error Handling
 // Covers Module 5 (Error Logging) & Module 6 (Node.js fs Module, Buffer, async/await)
 const fs = require('fs');
 const path = require('path');

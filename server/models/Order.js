@@ -1,4 +1,4 @@
-// Part 2 - Database Models, Middleware & Scoring Utilities
+// Part 6 - Order Management, Admin & Real-time Communication
 const mongoose = require('mongoose');
 
 const ORDER_STATUSES = [

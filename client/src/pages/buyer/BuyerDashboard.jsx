@@ -1,4 +1,4 @@
-// Part 5 - Public, Auth & Buyer Marketplace Pages
+// Part 4 - Group Order Management
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {

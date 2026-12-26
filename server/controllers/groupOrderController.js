@@ -1,4 +1,4 @@
-// Part 3 - Backend Controllers & REST API Routes
+// Part 4 - Group Order Management
 const GroupOrder = require('../models/GroupOrder');
 const Bid = require('../models/Bid');
 const ApiError = require('../utils/ApiError');
