@@ -22,7 +22,6 @@ import NotificationsPage from './pages/NotificationsPage';
 import ProfilePage from './pages/ProfilePage';
 
 import BuyerDashboard from './pages/buyer/BuyerDashboard';
-
 import SupplierDashboard from './pages/supplier/SupplierDashboard';
 import SupplierProductsPage from './pages/supplier/SupplierProductsPage';
 import SupplierOpportunitiesPage from './pages/supplier/SupplierOpportunitiesPage';
@@ -37,6 +36,9 @@ import AdminProductsPage from './pages/admin/AdminProductsPage';
 import AdminGroupOrdersPage from './pages/admin/AdminGroupOrdersPage';
 import AdminOrdersPage from './pages/admin/AdminOrdersPage';
 
+// Helper to keep role-protected routes short and readable
+const guard = (page, roles) => <ProtectedRoute allowedRoles={roles}>{page}</ProtectedRoute>;
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -46,15 +48,12 @@ export default function App() {
             position="top-right"
             richColors
             toastOptions={{
-              style: {
-                borderRadius: '14px',
-                border: '1px solid rgba(35, 107, 69, 0.15)',
-              },
+              style: { borderRadius: '14px', border: '1px solid rgba(35, 107, 69, 0.15)' },
             }}
           />
 
           <Routes>
-            {/* Public routes */}
+            {/* Public Routes */}
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
@@ -64,187 +63,33 @@ export default function App() {
             <Route path="/suppliers/:id" element={<SupplierDetailPage />} />
             <Route path="/group-orders/:id" element={<GroupOrderDetailPage />} />
 
-            {/* Buyer routes */}
-            <Route
-              path="/buyer/dashboard"
-              element={
-                <ProtectedRoute allowedRoles={['buyer', 'admin']}>
-                  <BuyerDashboard />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/group-orders"
-              element={
-                <ProtectedRoute allowedRoles={['buyer', 'supplier', 'admin']}>
-                  <GroupPurchasesPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/orders"
-              element={
-                <ProtectedRoute allowedRoles={['buyer', 'admin']}>
-                  <OrdersPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/orders/:id"
-              element={
-                <ProtectedRoute allowedRoles={['buyer', 'supplier', 'admin']}>
-                  <OrderDetailPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/messages"
-              element={
-                <ProtectedRoute>
-                  <MessagesPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/reviews"
-              element={
-                <ProtectedRoute>
-                  <ReviewsPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/notifications"
-              element={
-                <ProtectedRoute>
-                  <NotificationsPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/profile"
-              element={
-                <ProtectedRoute>
-                  <ProfilePage />
-                </ProtectedRoute>
-              }
-            />
+            {/* Buyer & Shared Protected Routes */}
+            <Route path="/buyer/dashboard" element={guard(<BuyerDashboard />, ['buyer', 'admin'])} />
+            <Route path="/group-orders" element={guard(<GroupPurchasesPage />, ['buyer', 'supplier', 'admin'])} />
+            <Route path="/orders" element={guard(<OrdersPage />, ['buyer', 'admin'])} />
+            <Route path="/orders/:id" element={guard(<OrderDetailPage />, ['buyer', 'supplier', 'admin'])} />
+            <Route path="/messages" element={guard(<MessagesPage />)} />
+            <Route path="/reviews" element={guard(<ReviewsPage />)} />
+            <Route path="/notifications" element={guard(<NotificationsPage />)} />
+            <Route path="/profile" element={guard(<ProfilePage />)} />
 
-            {/* Supplier routes */}
-            <Route
-              path="/supplier/dashboard"
-              element={
-                <ProtectedRoute allowedRoles={['supplier', 'admin']}>
-                  <SupplierDashboard />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/supplier/products"
-              element={
-                <ProtectedRoute allowedRoles={['supplier', 'admin']}>
-                  <SupplierProductsPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/supplier/opportunities"
-              element={
-                <ProtectedRoute allowedRoles={['supplier', 'admin']}>
-                  <SupplierOpportunitiesPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/supplier/bids"
-              element={
-                <ProtectedRoute allowedRoles={['supplier', 'admin']}>
-                  <SupplierBidsPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/supplier/orders"
-              element={
-                <ProtectedRoute allowedRoles={['supplier', 'admin']}>
-                  <SupplierOrdersPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/supplier/analytics"
-              element={
-                <ProtectedRoute allowedRoles={['supplier', 'admin']}>
-                  <SupplierAnalyticsPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/supplier/messages"
-              element={
-                <ProtectedRoute allowedRoles={['supplier', 'admin']}>
-                  <MessagesPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/supplier/profile"
-              element={
-                <ProtectedRoute allowedRoles={['supplier', 'admin']}>
-                  <ProfilePage />
-                </ProtectedRoute>
-              }
-            />
+            {/* Supplier Routes */}
+            <Route path="/supplier/dashboard" element={guard(<SupplierDashboard />, ['supplier', 'admin'])} />
+            <Route path="/supplier/products" element={guard(<SupplierProductsPage />, ['supplier', 'admin'])} />
+            <Route path="/supplier/opportunities" element={guard(<SupplierOpportunitiesPage />, ['supplier', 'admin'])} />
+            <Route path="/supplier/bids" element={guard(<SupplierBidsPage />, ['supplier', 'admin'])} />
+            <Route path="/supplier/orders" element={guard(<SupplierOrdersPage />, ['supplier', 'admin'])} />
+            <Route path="/supplier/analytics" element={guard(<SupplierAnalyticsPage />, ['supplier', 'admin'])} />
+            <Route path="/supplier/messages" element={guard(<MessagesPage />, ['supplier', 'admin'])} />
+            <Route path="/supplier/profile" element={guard(<ProfilePage />, ['supplier', 'admin'])} />
 
-            {/* Admin routes */}
-            <Route
-              path="/admin/dashboard"
-              element={
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminDashboard />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/users"
-              element={
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminUsersPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/suppliers"
-              element={
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminSuppliersPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/products"
-              element={
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminProductsPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/group-orders"
-              element={
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminGroupOrdersPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/orders"
-              element={
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminOrdersPage />
-                </ProtectedRoute>
-              }
-            />
+            {/* Admin Routes */}
+            <Route path="/admin/dashboard" element={guard(<AdminDashboard />, ['admin'])} />
+            <Route path="/admin/users" element={guard(<AdminUsersPage />, ['admin'])} />
+            <Route path="/admin/suppliers" element={guard(<AdminSuppliersPage />, ['admin'])} />
+            <Route path="/admin/products" element={guard(<AdminProductsPage />, ['admin'])} />
+            <Route path="/admin/group-orders" element={guard(<AdminGroupOrdersPage />, ['admin'])} />
+            <Route path="/admin/orders" element={guard(<AdminOrdersPage />, ['admin'])} />
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

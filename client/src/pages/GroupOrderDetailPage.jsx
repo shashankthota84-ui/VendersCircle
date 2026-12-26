@@ -25,6 +25,7 @@ import ProgressBar from '../components/ProgressBar';
 import Avatar from '../components/Avatar';
 import Modal from '../components/Modal';
 import BidCard from '../components/BidCard';
+import SubmitBidModal from '../components/SubmitBidModal';
 import EmptyState from '../components/EmptyState';
 import LoadingSpinner from '../components/LoadingSpinner';
 import { useAuth } from '../context/AuthContext';
@@ -53,15 +54,8 @@ export default function GroupOrderDetailPage() {
   const [accepting, setAccepting] = useState(false);
   const [createdOrder, setCreatedOrder] = useState(null);
 
-  // Supplier Submit Bid Modal (if a supplier views this page)
+  // Supplier Submit Bid Modal (reuses SubmitBidModal component)
   const [bidOpen, setBidOpen] = useState(false);
-  const [bidForm, setBidForm] = useState({
-    pricePerUnit: '',
-    quantity: '',
-    deliveryDays: 2,
-    message: '',
-  });
-  const [submittingBid, setSubmittingBid] = useState(false);
 
   const fetchDetail = async () => {
     try {
@@ -69,11 +63,6 @@ export default function GroupOrderDetailPage() {
       setGroup(data.groupOrder);
       setBids(data.bids || []);
       setJoinQty(data.groupOrder?.minContribution || 50);
-      setBidForm((prev) => ({
-        ...prev,
-        pricePerUnit: prev.pricePerUnit || Math.max(1, (data.groupOrder?.targetPrice || 45) - 1),
-        quantity: prev.quantity || data.groupOrder?.targetQuantity || 500,
-      }));
     } catch (err) {
       toast.error(err.message);
     } finally {
@@ -89,31 +78,19 @@ export default function GroupOrderDetailPage() {
     if (!socket || !id) return;
     socket.emit('join:group', id);
 
-    const onGroupUpdated = (updated) => {
-      if (updated?._id === id) {
-        fetchDetail();
-      }
-    };
-    const onNewBid = ({ groupOrderId }) => {
-      if (groupOrderId === id) {
-        fetchDetail();
-      }
-    };
-    const onBidAccepted = ({ groupOrderId }) => {
-      if (groupOrderId === id) {
-        fetchDetail();
-      }
+    const onRefresh = (payload) => {
+      if (payload?._id === id || payload?.groupOrderId === id) fetchDetail();
     };
 
-    socket.on('group:updated', onGroupUpdated);
-    socket.on('bid:new', onNewBid);
-    socket.on('bid:accepted', onBidAccepted);
+    socket.on('group:updated', onRefresh);
+    socket.on('bid:new', onRefresh);
+    socket.on('bid:accepted', onRefresh);
 
     return () => {
       socket.emit('leave:group', id);
-      socket.off('group:updated', onGroupUpdated);
-      socket.off('bid:new', onNewBid);
-      socket.off('bid:accepted', onBidAccepted);
+      socket.off('group:updated', onRefresh);
+      socket.off('bid:new', onRefresh);
+      socket.off('bid:accepted', onRefresh);
     };
   }, [socket, id]);
 
@@ -152,24 +129,6 @@ export default function GroupOrderDetailPage() {
       toast.error(err.message);
     } finally {
       setAccepting(false);
-    }
-  };
-
-  const handleSubmitBid = async (e) => {
-    e.preventDefault();
-    setSubmittingBid(true);
-    try {
-      await api.post('/bids', {
-        groupOrderId: id,
-        ...bidForm,
-      });
-      toast.success('Competitive bid submitted!');
-      setBidOpen(false);
-      fetchDetail();
-    } catch (err) {
-      toast.error(err.message);
-    } finally {
-      setSubmittingBid(false);
     }
   };
 
@@ -663,80 +622,12 @@ export default function GroupOrderDetailPage() {
       </Modal>
 
       {/* Supplier Submit Bid Modal */}
-      <Modal
+      <SubmitBidModal
         isOpen={bidOpen}
         onClose={() => setBidOpen(false)}
-        title="Submit Competitive Bid"
-        subtitle={`Group requirement: ${group.currentQuantity} / ${group.targetQuantity} ${group.unit} of ${group.product}`}
-        maxWidth="max-w-md"
-      >
-        <form onSubmit={handleSubmitBid} className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-bold text-forest-dark mb-1">
-                Price per {group.unit} (₹) *
-              </label>
-              <input
-                type="number"
-                min="1"
-                value={bidForm.pricePerUnit}
-                onChange={(e) => setBidForm({ ...bidForm, pricePerUnit: e.target.value })}
-                className="vc-input"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-forest-dark mb-1">
-                Available Qty ({group.unit}) *
-              </label>
-              <input
-                type="number"
-                min="1"
-                value={bidForm.quantity}
-                onChange={(e) => setBidForm({ ...bidForm, quantity: e.target.value })}
-                className="vc-input"
-                required
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-forest-dark mb-1">
-              Delivery Days *
-            </label>
-            <input
-              type="number"
-              min="1"
-              value={bidForm.deliveryDays}
-              onChange={(e) => setBidForm({ ...bidForm, deliveryDays: e.target.value })}
-              className="vc-input"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-forest-dark mb-1">
-              Message to Buyers
-            </label>
-            <textarea
-              rows={3}
-              value={bidForm.message}
-              onChange={(e) => setBidForm({ ...bidForm, message: e.target.value })}
-              placeholder="Mention crop quality, packaging, or delivery assurance..."
-              className="vc-input"
-            />
-          </div>
-
-          <div className="flex justify-end gap-3">
-            <Button variant="outline" onClick={() => setBidOpen(false)}>
-              Cancel
-            </Button>
-            <Button type="submit" loading={submittingBid}>
-              Submit Competitive Bid
-            </Button>
-          </div>
-        </form>
-      </Modal>
+        groupOrder={group}
+        onSubmitted={fetchDetail}
+      />
     </div>
   );
 
