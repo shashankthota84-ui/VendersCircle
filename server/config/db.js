@@ -1,4 +1,4 @@
-// Part 1 - Server Setup, Configuration & Error Handling
+// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
 const mongoose = require('mongoose');
 const dns = require('dns');
 
@@ -22,7 +22,7 @@ const connectDB = async (uriOverride) => {
 
   try {
     const conn = await mongoose.connect(mongoUri, {
-      serverSelectionTimeoutMS: 8000,
+      serverSelectionTimeoutMS: 20000,
     });
     console.log(`[MongoDB] Connected successfully: ${conn.connection.host} (${conn.connection.name})`);
     return conn;

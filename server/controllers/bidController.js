@@ -1,4 +1,4 @@
-// Part 5 - Supplier Bidding & Scoring Algorithm
+// Part 5 (Shashank) - Supplier Bidding & Scoring Algorithm
 const Bid = require('../models/Bid');
 const GroupOrder = require('../models/GroupOrder');
 const Order = require('../models/Order');

@@ -1,4 +1,4 @@
-// Part 1 - Server Setup, Configuration & Error Handling
+// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, ArrowRight } from 'lucide-react';

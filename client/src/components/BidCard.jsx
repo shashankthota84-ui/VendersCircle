@@ -1,4 +1,4 @@
-// Part 5 - Supplier Bidding & Scoring Algorithm
+// Part 5 (Shashank) - Supplier Bidding & Scoring Algorithm
 import { Award, Clock, MapPin, ShieldCheck, Star, Truck } from 'lucide-react';
 import Card from './Card';
 import Badge from './Badge';

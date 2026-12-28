@@ -1,4 +1,4 @@
-// Part 2 - Product CRUD APIs & MongoDB Integration
+// Part 2 (Arjun) - Product CRUD APIs & MongoDB Integration
 import { MapPin, Package, ShieldCheck, Star } from 'lucide-react';
 import Card from './Card';
 import Badge from './Badge';

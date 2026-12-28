@@ -1,4 +1,4 @@
-// Part 5 - Supplier Bidding & Scoring Algorithm
+// Part 5 (Shashank) - Supplier Bidding & Scoring Algorithm
 const mongoose = require('mongoose');
 
 const bidSchema = new mongoose.Schema(

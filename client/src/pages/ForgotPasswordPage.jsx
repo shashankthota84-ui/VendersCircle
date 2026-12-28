@@ -1,4 +1,4 @@
-// Part 3 - Authentication, JWT & Authorization
+// Part 3 (Pravallika) - Authentication, JWT & Authorization
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';

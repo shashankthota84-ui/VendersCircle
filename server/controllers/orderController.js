@@ -1,4 +1,4 @@
-// Part 6 - Order Management, Admin & Real-time Communication
+// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
 const Order = require('../models/Order');
 const { ORDER_STATUSES } = require('../models/Order');
 const GroupOrder = require('../models/GroupOrder');

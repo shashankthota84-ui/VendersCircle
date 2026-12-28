@@ -1,4 +1,4 @@
-// Part 1 - Server Setup, Configuration & Error Handling
+// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
 // Covers Module 5 (Error Logging) & Module 6 (Node.js fs Module, Buffer, async/await)
 const fs = require('fs');
 const path = require('path');

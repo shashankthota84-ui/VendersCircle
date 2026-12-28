@@ -1,4 +1,4 @@
-// Part 1 - Server Setup, Configuration & Error Handling
+// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
 require('dotenv').config();
 const http = require('http');
 const app = require('./app');

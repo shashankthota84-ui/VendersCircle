@@ -1,4 +1,4 @@
-// Part 6 - Order Management, Admin & Real-time Communication
+// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { useAuth } from './AuthContext';
 import api from '../services/api';

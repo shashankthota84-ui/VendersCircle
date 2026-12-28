@@ -1,4 +1,4 @@
-// Part 1 - Server Setup, Configuration & Error Handling
+// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
 import { getInitials } from '../utils/formatters';
 
 export default function Avatar({ name, src, size = 'md', online = false }) {

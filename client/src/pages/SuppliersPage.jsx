@@ -1,4 +1,4 @@
-// Part 3 - Authentication, JWT & Authorization
+// Part 3 (Pravallika) - Authentication, JWT & Authorization
 import { useEffect, useState } from 'react';
 import { Truck } from 'lucide-react';
 import Navbar from '../components/Navbar';

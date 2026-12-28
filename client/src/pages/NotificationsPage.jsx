@@ -1,4 +1,4 @@
-// Part 6 - Order Management, Admin & Real-time Communication
+// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
 import { useNavigate } from 'react-router-dom';
 import { Bell, CheckCheck } from 'lucide-react';
 import DashboardLayout from '../layouts/DashboardLayout';

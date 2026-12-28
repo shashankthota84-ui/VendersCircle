@@ -1,4 +1,4 @@
-// Part 1 - Server Setup, Configuration & Error Handling
+// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
 import { Link } from 'react-router-dom';
 
 export default function BrandLogo({ showTagline = false, to = '/', size = 'md', dark = false }) {

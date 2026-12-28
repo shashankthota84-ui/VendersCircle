@@ -1,4 +1,4 @@
-// Part 6 - Order Management, Admin & Real-time Communication
+// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { ShoppingBag, Truck } from 'lucide-react';

@@ -1,4 +1,4 @@
-// Part 1 - Server Setup, Configuration & Error Handling
+// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
 import { Sprout } from 'lucide-react';
 
 export default function LoadingSpinner({ label = 'Growing your marketplace view...' }) {

@@ -1,4 +1,4 @@
-// Part 6 - Order Management, Admin & Real-time Communication
+// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
 const Notification = require('../models/Notification');
 const ApiError = require('../utils/ApiError');
 

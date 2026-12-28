@@ -1,4 +1,4 @@
-// Part 4 - Group Order Management
+// Part 4 (Abhiram) - Group Order Management
 const mongoose = require('mongoose');
 
 const participantSchema = new mongoose.Schema(

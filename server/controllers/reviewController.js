@@ -1,4 +1,4 @@
-// Part 6 - Order Management, Admin & Real-time Communication
+// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
 const Review = require('../models/Review');
 const Order = require('../models/Order');
 const User = require('../models/User');

@@ -1,4 +1,4 @@
-// Part 6 - Order Management, Admin & Real-time Communication
+// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
 const mongoose = require('mongoose');
 
 const notificationSchema = new mongoose.Schema(

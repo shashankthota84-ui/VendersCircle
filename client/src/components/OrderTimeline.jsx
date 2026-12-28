@@ -1,4 +1,4 @@
-// Part 6 - Order Management, Admin & Real-time Communication
+// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
 import { Check, Package, ShieldCheck, Truck, ClipboardCheck, Box } from 'lucide-react';
 import { ORDER_STATUS_STEPS, formatDateTime } from '../utils/formatters';
 

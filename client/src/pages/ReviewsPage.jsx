@@ -1,4 +1,4 @@
-// Part 6 - Order Management, Admin & Real-time Communication
+// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
 import { useEffect, useState } from 'react';
 import { Star } from 'lucide-react';
 import DashboardLayout from '../layouts/DashboardLayout';

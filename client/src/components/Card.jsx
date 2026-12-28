@@ -1,4 +1,4 @@
-// Part 1 - Server Setup, Configuration & Error Handling
+// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
 export default function Card({ children, hover = false, className = '', padding = 'p-5', ...props }) {
   return (
     <div

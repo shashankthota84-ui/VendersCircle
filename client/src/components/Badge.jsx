@@ -1,4 +1,4 @@
-// Part 1 - Server Setup, Configuration & Error Handling
+// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
 const TONES = {
   green: 'bg-mint text-forest-dark border-leaf/25',
   forest: 'bg-forest text-white border-forest-dark',

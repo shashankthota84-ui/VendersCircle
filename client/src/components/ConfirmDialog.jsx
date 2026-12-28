@@ -1,4 +1,4 @@
-// Part 1 - Server Setup, Configuration & Error Handling
+// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
 import Modal from './Modal';
 import Button from './Button';
 import { AlertTriangle } from 'lucide-react';

@@ -1,4 +1,4 @@
-// Part 3 - Authentication, JWT & Authorization
+// Part 3 (Pravallika) - Authentication, JWT & Authorization
 const mongoose = require('mongoose');
 
 const userSchema = new mongoose.Schema(

@@ -1,4 +1,4 @@
-// Part 2 - Product CRUD APIs & MongoDB Integration
+// Part 2 (Arjun) - Product CRUD APIs & MongoDB Integration
 const Product = require('../models/Product');
 const ApiError = require('../utils/ApiError');
 

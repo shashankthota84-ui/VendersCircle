@@ -1,4 +1,4 @@
-// Part 6 - Order Management, Admin & Real-time Communication
+// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
 import { useState, useEffect, useRef } from 'react';
 import { Send, CheckCheck, ShieldCheck } from 'lucide-react';
 import Avatar from './Avatar';

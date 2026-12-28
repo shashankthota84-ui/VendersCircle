@@ -1,4 +1,4 @@
-// Part 1 - Server Setup, Configuration & Error Handling
+// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
 const assert = require('assert');
 const http = require('http');
 const mongoose = require('mongoose');

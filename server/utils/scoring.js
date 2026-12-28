@@ -1,4 +1,4 @@
-// Part 5 - Supplier Bidding & Scoring Algorithm
+// Part 5 (Shashank) - Supplier Bidding & Scoring Algorithm
 /**
  * Supplier Bid Scoring Algorithm (Total = 100 points)
  * Price: 40% | Delivery: 20% | Rating: 20% | Reliability: 10% | Distance: 10%

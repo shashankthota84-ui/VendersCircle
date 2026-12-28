@@ -1,4 +1,4 @@
-// Part 3 - Authentication, JWT & Authorization
+// Part 3 (Pravallika) - Authentication, JWT & Authorization
 import { Link } from 'react-router-dom';
 import { MapPin, PackageCheck, ShieldCheck, Star, Truck } from 'lucide-react';
 import Card from './Card';

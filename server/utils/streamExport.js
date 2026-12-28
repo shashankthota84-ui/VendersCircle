@@ -1,4 +1,4 @@
-// Part 6 - Order Management, Admin & Real-time Communication
+// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
 // Covers Module 7 (Readable, Writable, Transform Streams, Buffer & Stream Piping)
 const { Readable, Transform } = require('stream');
 

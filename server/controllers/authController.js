@@ -1,4 +1,4 @@
-// Part 3 - Authentication, JWT & Authorization
+// Part 3 (Pravallika) - Authentication, JWT & Authorization
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');

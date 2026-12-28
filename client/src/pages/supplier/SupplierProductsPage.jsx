@@ -1,4 +1,4 @@
-// Part 2 - Product CRUD APIs & MongoDB Integration
+// Part 2 (Arjun) - Product CRUD APIs & MongoDB Integration
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Package, Plus } from 'lucide-react';

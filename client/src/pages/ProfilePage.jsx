@@ -1,4 +1,4 @@
-// Part 3 - Authentication, JWT & Authorization
+// Part 3 (Pravallika) - Authentication, JWT & Authorization
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { ShieldCheck } from 'lucide-react';
