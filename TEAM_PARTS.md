@@ -6,14 +6,14 @@ This file maps each team member to their assigned **Part**, **Topic**, **Respons
 
 ## Summary Table
 
-| Part | Team Member | Topic | File Count |
+| Part | Team Member | Topic 
 | :--- | :--- | :--- | :---: |
-| **Part 1** | **Rishi** | Server Setup, Configuration & Error Handling | 34 |
-| **Part 2** | **Arjun** | Product CRUD APIs & MongoDB Integration | 8 |
-| **Part 3** | **Pravallika** | Authentication, JWT & Authorization | 14 |
-| **Part 4** | **Abhiram** | Group Order Management | 8 |
-| **Part 5** | **Shashank** | Supplier Bidding & Scoring Algorithm | 9 |
-| **Part 6** | **Manivardhan** | Order Management, Admin & Real-time Communication | 33 |
+| **Part 1** | **Rishi** | Server Setup, Configuration & Error Handling 
+| **Part 2** | **Arjun** | Product CRUD APIs & MongoDB Integration 
+| **Part 3** | **Pravallika** | Authentication, JWT & Authorization 
+| **Part 4** | **Abhiram** | Group Order Management 
+| **Part 5** | **Shashank** | Supplier Bidding & Scoring Algorithm 
+| **Part 6** | **Manivardhan** | Order Management, Admin & Real-time Communication 
 
 ---
 
