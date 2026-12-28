@@ -27,10 +27,14 @@ const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .map((u) => u.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
+const isLocalDevOrigin = (origin = '') =>
+  /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
+      const cleanOrigin = (origin || '').replace(/\/+$/, '');
+      if (!origin || allowedOrigins.includes(cleanOrigin) || isLocalDevOrigin(cleanOrigin)) {
         return callback(null, true);
       }
       return callback(new Error('Not allowed by CORS'));
