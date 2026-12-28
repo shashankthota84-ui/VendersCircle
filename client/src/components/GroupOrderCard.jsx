@@ -1,10 +1,7 @@
 // Part 4 (Abhiram) - Group Order Management
 import { Link } from 'react-router-dom';
 import { Clock, MapPin, Users, Gavel } from 'lucide-react';
-import Card from './Card';
-import Badge from './Badge';
-import ProgressBar from './ProgressBar';
-import Button from './Button';
+import { Card, Badge, ProgressBar, Button } from './UI';
 import { formatINR, getDaysRemaining } from '../utils/formatters';
 
 const STATUS_TONE = {

@@ -7,10 +7,7 @@ import {
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import Button from '../components/Button';
-import Card from '../components/Card';
-import Badge from '../components/Badge';
-import ProgressBar from '../components/ProgressBar';
+import { Button, Card, Badge, ProgressBar } from '../components/UI';
 import api from '../services/api';
 import { formatINR } from '../utils/formatters';
 

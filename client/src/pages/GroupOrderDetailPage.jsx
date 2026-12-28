@@ -18,16 +18,9 @@ import {
 } from 'lucide-react';
 import DashboardLayout from '../layouts/DashboardLayout';
 import Navbar from '../components/Navbar';
-import Card from '../components/Card';
-import Badge from '../components/Badge';
-import Button from '../components/Button';
-import ProgressBar from '../components/ProgressBar';
-import Avatar from '../components/Avatar';
-import Modal from '../components/Modal';
+import { Card, Badge, Button, ProgressBar, Avatar, Modal, EmptyState, LoadingSpinner } from '../components/UI';
 import BidCard from '../components/BidCard';
 import SubmitBidModal from '../components/SubmitBidModal';
-import EmptyState from '../components/EmptyState';
-import LoadingSpinner from '../components/LoadingSpinner';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
 import { formatDate, formatINR, getDaysRemaining } from '../utils/formatters';

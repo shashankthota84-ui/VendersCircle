@@ -1,9 +1,7 @@
 // Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
 import { useState, useEffect, useRef } from 'react';
 import { Send, CheckCheck, ShieldCheck } from 'lucide-react';
-import Avatar from './Avatar';
-import Button from './Button';
-import Badge from './Badge';
+import { Avatar, Button, Badge } from './UI';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
 import { formatDateTime } from '../utils/formatters';

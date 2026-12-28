@@ -1,7 +1,7 @@
 // Part 4 (Abhiram) - Group Order Management
 const GroupOrder = require('../models/GroupOrder');
 const Bid = require('../models/Bid');
-const ApiError = require('../utils/ApiError');
+const { ApiError } = require('../middleware/errorMiddleware');
 const { scoreBids } = require('../utils/scoring');
 const { createNotification } = require('./notificationController');
 

@@ -1,6 +1,6 @@
 // Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
 const Notification = require('../models/Notification');
-const ApiError = require('../utils/ApiError');
+const { ApiError } = require('../middleware/errorMiddleware');
 
 // GET /api/notifications
 const getNotifications = async (req, res, next) => {

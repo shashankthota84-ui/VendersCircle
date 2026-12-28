@@ -2,7 +2,7 @@
 const Bid = require('../models/Bid');
 const GroupOrder = require('../models/GroupOrder');
 const Order = require('../models/Order');
-const ApiError = require('../utils/ApiError');
+const { ApiError } = require('../middleware/errorMiddleware');
 const { createNotification } = require('./notificationController');
 
 // POST /api/bids

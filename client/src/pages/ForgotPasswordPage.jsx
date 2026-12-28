@@ -3,9 +3,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { ArrowLeft, KeyRound, Mail } from 'lucide-react';
-import BrandLogo from '../components/BrandLogo';
-import Card from '../components/Card';
-import Button from '../components/Button';
+import { BrandLogo, Card, Button } from '../components/UI';
 import api from '../services/api';
 
 export default function ForgotPasswordPage() {

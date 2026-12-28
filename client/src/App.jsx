@@ -17,8 +17,7 @@ import SupplierDetailPage from './pages/SupplierDetailPage';
 import OrdersPage from './pages/OrdersPage';
 import OrderDetailPage from './pages/OrderDetailPage';
 import MessagesPage from './pages/MessagesPage';
-import ReviewsPage from './pages/ReviewsPage';
-import NotificationsPage from './pages/NotificationsPage';
+import ActivityPage from './pages/ActivityPage';
 import ProfilePage from './pages/ProfilePage';
 
 import BuyerDashboard from './pages/buyer/BuyerDashboard';
@@ -30,13 +29,8 @@ import SupplierOrdersPage from './pages/supplier/SupplierOrdersPage';
 import SupplierAnalyticsPage from './pages/supplier/SupplierAnalyticsPage';
 
 import AdminDashboard from './pages/admin/AdminDashboard';
-import AdminUsersPage from './pages/admin/AdminUsersPage';
-import AdminSuppliersPage from './pages/admin/AdminSuppliersPage';
-import AdminProductsPage from './pages/admin/AdminProductsPage';
-import AdminGroupOrdersPage from './pages/admin/AdminGroupOrdersPage';
-import AdminOrdersPage from './pages/admin/AdminOrdersPage';
+import AdminManagePage from './pages/admin/AdminManagePage';
 
-// Helper to keep role-protected routes short and readable
 const guard = (page, roles) => <ProtectedRoute allowedRoles={roles}>{page}</ProtectedRoute>;
 
 export default function App() {
@@ -69,8 +63,8 @@ export default function App() {
             <Route path="/orders" element={guard(<OrdersPage />, ['buyer', 'admin'])} />
             <Route path="/orders/:id" element={guard(<OrderDetailPage />, ['buyer', 'supplier', 'admin'])} />
             <Route path="/messages" element={guard(<MessagesPage />)} />
-            <Route path="/reviews" element={guard(<ReviewsPage />)} />
-            <Route path="/notifications" element={guard(<NotificationsPage />)} />
+            <Route path="/reviews" element={guard(<ActivityPage mode="reviews" />)} />
+            <Route path="/notifications" element={guard(<ActivityPage mode="notifications" />)} />
             <Route path="/profile" element={guard(<ProfilePage />)} />
 
             {/* Supplier Routes */}
@@ -85,11 +79,11 @@ export default function App() {
 
             {/* Admin Routes */}
             <Route path="/admin/dashboard" element={guard(<AdminDashboard />, ['admin'])} />
-            <Route path="/admin/users" element={guard(<AdminUsersPage />, ['admin'])} />
-            <Route path="/admin/suppliers" element={guard(<AdminSuppliersPage />, ['admin'])} />
-            <Route path="/admin/products" element={guard(<AdminProductsPage />, ['admin'])} />
-            <Route path="/admin/group-orders" element={guard(<AdminGroupOrdersPage />, ['admin'])} />
-            <Route path="/admin/orders" element={guard(<AdminOrdersPage />, ['admin'])} />
+            <Route path="/admin/users" element={guard(<AdminManagePage section="users" />, ['admin'])} />
+            <Route path="/admin/suppliers" element={guard(<AdminManagePage section="suppliers" />, ['admin'])} />
+            <Route path="/admin/products" element={guard(<AdminManagePage section="products" />, ['admin'])} />
+            <Route path="/admin/group-orders" element={guard(<AdminManagePage section="group-orders" />, ['admin'])} />
+            <Route path="/admin/orders" element={guard(<AdminManagePage section="orders" />, ['admin'])} />
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

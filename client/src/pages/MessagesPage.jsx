@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { MessageSquare } from 'lucide-react';
 import DashboardLayout from '../layouts/DashboardLayout';
-import Avatar from '../components/Avatar';
+import { Avatar } from '../components/UI';
 import ChatWindow from '../components/ChatWindow';
 import { useSocket } from '../context/SocketContext';
 import api from '../services/api';

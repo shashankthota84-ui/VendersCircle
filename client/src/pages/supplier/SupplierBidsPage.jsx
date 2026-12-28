@@ -4,12 +4,7 @@ import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Edit3, Gavel } from 'lucide-react';
 import DashboardLayout from '../../layouts/DashboardLayout';
-import Card from '../../components/Card';
-import Badge from '../../components/Badge';
-import Button from '../../components/Button';
-import Modal from '../../components/Modal';
-import EmptyState from '../../components/EmptyState';
-import { CardSkeleton } from '../../components/LoadingSpinner';
+import { Card, Badge, Button, Modal, EmptyState, CardSkeleton } from '../../components/UI';
 import { formatDate, formatINR } from '../../utils/formatters';
 import api from '../../services/api';
 

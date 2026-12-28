@@ -4,11 +4,7 @@ import { toast } from 'sonner';
 import { Package, Plus } from 'lucide-react';
 import DashboardLayout from '../../layouts/DashboardLayout';
 import ProductCard from '../../components/ProductCard';
-import Button from '../../components/Button';
-import Modal from '../../components/Modal';
-import ConfirmDialog from '../../components/ConfirmDialog';
-import EmptyState from '../../components/EmptyState';
-import { CardSkeleton } from '../../components/LoadingSpinner';
+import { Button, Modal, ConfirmDialog, EmptyState, CardSkeleton } from '../../components/UI';
 import { PRODUCT_CATEGORIES } from '../../utils/formatters';
 import api from '../../services/api';
 

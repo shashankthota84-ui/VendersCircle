@@ -1,6 +1,6 @@
 // Part 1 (Rishi) - Server Setup, Configuration & Error Handling
 import { Link } from 'react-router-dom';
-import BrandLogo from './BrandLogo';
+import { BrandLogo } from './UI';
 import { Leaf, Mail, MapPin, Phone } from 'lucide-react';
 
 export default function Footer() {

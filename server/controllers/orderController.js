@@ -1,11 +1,11 @@
 // Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
+const { Readable, Transform } = require('stream');
 const Order = require('../models/Order');
 const { ORDER_STATUSES } = require('../models/Order');
 const GroupOrder = require('../models/GroupOrder');
 const User = require('../models/User');
-const ApiError = require('../utils/ApiError');
+const { ApiError } = require('../middleware/errorMiddleware');
 const { createNotification } = require('./notificationController');
-const { streamOrdersAsCsv } = require('../utils/streamExport');
 
 // GET /api/orders
 const listOrders = async (req, res, next) => {
@@ -167,7 +167,26 @@ const exportOrdersCsv = async (req, res, next) => {
     }
 
     const orders = await Order.find(query).sort({ createdAt: -1 }).lean();
-    streamOrdersAsCsv(orders, res);
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="vendorcircle-orders.csv"');
+    res.write(Buffer.from('OrderId,Product,Quantity,Unit,PricePerUnit,TotalAmount,Status,DeliveryAddress,CreatedAt\n', 'utf8'));
+
+    const clean = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+    const toCsvRow = new Transform({
+      objectMode: true,
+      transform(order, _, cb) {
+        const item = order.items?.[0] || {};
+        const row = [
+          clean(order._id), clean(item.product || 'Order'), item.quantity || 0, clean(item.unit || 'kg'),
+          item.pricePerUnit || 0, order.totalAmount || 0, clean(order.orderStatus), clean(order.deliveryAddress),
+          clean(order.createdAt ? new Date(order.createdAt).toISOString() : ''),
+        ].join(',') + '\n';
+        cb(null, Buffer.from(row, 'utf8'));
+      },
+    });
+
+    Readable.from(orders).pipe(toCsvRow).pipe(res);
   } catch (error) {
     next(error);
   }

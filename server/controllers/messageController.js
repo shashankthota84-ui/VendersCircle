@@ -2,7 +2,7 @@
 const mongoose = require('mongoose');
 const Message = require('../models/Message');
 const User = require('../models/User');
-const ApiError = require('../utils/ApiError');
+const { ApiError } = require('../middleware/errorMiddleware');
 const { createNotification } = require('./notificationController');
 
 // GET /api/messages/conversations

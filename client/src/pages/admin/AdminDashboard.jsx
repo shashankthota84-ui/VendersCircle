@@ -14,8 +14,7 @@ import {
 } from 'recharts';
 import { IndianRupee, ShoppingBag, Sprout, Truck, Users } from 'lucide-react';
 import DashboardLayout from '../../layouts/DashboardLayout';
-import Card from '../../components/Card';
-import { DashboardSkeleton } from '../../components/LoadingSpinner';
+import { Card, DashboardSkeleton } from '../../components/UI';
 import { formatINR } from '../../utils/formatters';
 import api from '../../services/api';
 

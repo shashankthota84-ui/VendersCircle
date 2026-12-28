@@ -1,8 +1,6 @@
 // Part 5 (Shashank) - Supplier Bidding & Scoring Algorithm
 import { Award, Clock, MapPin, ShieldCheck, Star, Truck } from 'lucide-react';
-import Card from './Card';
-import Badge from './Badge';
-import Button from './Button';
+import { Card, Badge, Button } from './UI';
 import { formatINR } from '../utils/formatters';
 
 export default function BidCard({

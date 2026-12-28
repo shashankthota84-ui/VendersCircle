@@ -3,10 +3,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { ShieldCheck } from 'lucide-react';
 import DashboardLayout from '../layouts/DashboardLayout';
-import Card from '../components/Card';
-import Button from '../components/Button';
-import Avatar from '../components/Avatar';
-import Badge from '../components/Badge';
+import { Card, Button, Avatar, Badge } from '../components/UI';
 import { useAuth } from '../context/AuthContext';
 
 export default function ProfilePage() {

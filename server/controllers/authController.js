@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const Product = require('../models/Product');
 const Review = require('../models/Review');
-const ApiError = require('../utils/ApiError');
+const { ApiError } = require('../middleware/errorMiddleware');
 
 const generateToken = (user) => {
   const secret = process.env.JWT_SECRET || 'vendorcircle_dev_jwt_secret_2026';

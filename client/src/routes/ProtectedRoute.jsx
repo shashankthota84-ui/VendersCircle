@@ -1,7 +1,7 @@
 // Part 3 (Pravallika) - Authentication, JWT & Authorization
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import LoadingSpinner from '../components/LoadingSpinner';
+import { LoadingSpinner } from '../components/UI';
 
 export default function ProtectedRoute({ children, allowedRoles }) {
   const { isAuthenticated, user, loading, getDashboardRoute } = useAuth();

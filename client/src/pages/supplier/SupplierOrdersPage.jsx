@@ -3,12 +3,8 @@ import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { ShoppingBag, Truck } from 'lucide-react';
 import DashboardLayout from '../../layouts/DashboardLayout';
-import Card from '../../components/Card';
-import Badge from '../../components/Badge';
-import Button from '../../components/Button';
+import { Card, Badge, Button, EmptyState, CardSkeleton } from '../../components/UI';
 import OrderTimeline from '../../components/OrderTimeline';
-import EmptyState from '../../components/EmptyState';
-import { CardSkeleton } from '../../components/LoadingSpinner';
 import { ORDER_STATUS_STEPS, formatDate, formatINR } from '../../utils/formatters';
 import api from '../../services/api';
 

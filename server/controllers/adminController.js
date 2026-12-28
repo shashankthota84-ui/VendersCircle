@@ -4,9 +4,8 @@ const Product = require('../models/Product');
 const GroupOrder = require('../models/GroupOrder');
 const Order = require('../models/Order');
 const Bid = require('../models/Bid');
-const ApiError = require('../utils/ApiError');
+const { ApiError, readErrorLogs } = require('../middleware/errorMiddleware');
 const { createNotification } = require('./notificationController');
-const { readErrorLogs } = require('../utils/fileLogger');
 
 // GET /api/admin/dashboard
 const getDashboardStats = async (req, res, next) => {

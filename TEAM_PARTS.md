@@ -25,23 +25,21 @@ This file maps each team member to their assigned **Part**, **Topic**, **Respons
 - Global `404` & error handling middleware (`ApiError`, `notFound`, `errorHandler`), HTTP request logger (`requestLogger`), and `fs.promises` + `Buffer` error file logging (`server/logs/error.log`).
 - Database seed script (`seedData.js`), automated integration test suite (`api.test.js`), Vite/Tailwind theme setup, Axios client (`api.js`), Landing page, and shared UI kit.
 
-### Files (33)
-**Backend (8):**
+### Files (20)
+**Backend (6):**
 - [server/server.js](server/server.js)
 - [server/app.js](server/app.js) *(includes inline HTTP request logger & `/api/public/showcase`)*
 - [server/config/db.js](server/config/db.js)
-- [server/middleware/errorMiddleware.js](server/middleware/errorMiddleware.js)
-- [server/utils/ApiError.js](server/utils/ApiError.js)
-- [server/utils/fileLogger.js](server/utils/fileLogger.js)
+- [server/middleware/errorMiddleware.js](server/middleware/errorMiddleware.js) *(includes `ApiError`, `notFound`, `errorHandler`, `fs.promises`/`Buffer` file logger)*
 - [server/seed/seedData.js](server/seed/seedData.js)
 - [server/tests/api.test.js](server/tests/api.test.js)
 
-**Frontend (25):**
+**Frontend (14):**
 - [client/vite.config.js](client/vite.config.js), [client/tailwind.config.js](client/tailwind.config.js), [client/postcss.config.js](client/postcss.config.js)
 - [client/src/main.jsx](client/src/main.jsx), [client/src/index.css](client/src/index.css), [client/src/App.jsx](client/src/App.jsx)
 - [client/src/services/api.js](client/src/services/api.js), [client/src/hooks/useDebounce.js](client/src/hooks/useDebounce.js), [client/src/utils/formatters.js](client/src/utils/formatters.js)
-- [client/src/layouts/DashboardLayout.jsx](client/src/layouts/DashboardLayout.jsx), [client/src/pages/LandingPage.jsx](client/src/pages/LandingPage.jsx)
-- UI Components: `Avatar.jsx`, `Badge.jsx`, `BrandLogo.jsx`, `Button.jsx`, `Card.jsx`, `ConfirmDialog.jsx`, `EmptyState.jsx`, `Footer.jsx`, `LoadingSpinner.jsx`, `Modal.jsx`, `Navbar.jsx`, `ProgressBar.jsx`, `SearchBar.jsx`, `Sidebar.jsx`
+- [client/src/layouts/DashboardLayout.jsx](client/src/layouts/DashboardLayout.jsx) *(includes Sidebar)*, [client/src/pages/LandingPage.jsx](client/src/pages/LandingPage.jsx)
+- [client/src/components/UI.jsx](client/src/components/UI.jsx) *(consolidated UI kit)*, `Navbar.jsx`, `Footer.jsx`
 
 ---
 
@@ -152,15 +150,14 @@ This file maps each team member to their assigned **Part**, **Topic**, **Respons
 - Supplier reviews (`POST /api/reviews` recalculating average rating), buyer-supplier messaging (`/api/messages`), persistent notifications (`/api/notifications`, `notificationService.js`), and Admin governance (`/api/admin/dashboard`, `/users`, `/suppliers/:id/verify`, `/logs`).
 - Frontend Order Timeline, Chat Window, Notification Dropdown, Reviews, Supplier Orders/Analytics, and all 6 Admin pages.
 
-### Files (33)
-**Backend (16):**
+### Files (26)
+**Backend (14):**
 - Models: `Order.js`, `Review.js`, `Message.js`, `Notification.js`
-- Utils: `server/utils/streamExport.js`
-- Controllers: `orderController.js`, `reviewController.js`, `messageController.js`, `notificationController.js` *(includes `createNotification`)*, `adminController.js`
+- Controllers: `orderController.js` *(includes CSV Stream export)*, `reviewController.js`, `messageController.js`, `notificationController.js` *(includes `createNotification`)*, `adminController.js`
 - Routes: `orderRoutes.js`, `reviewRoutes.js`, `messageRoutes.js`, `notificationRoutes.js`, `adminRoutes.js`
 
-**Frontend (17):**
+**Frontend (12):**
 - Context & Components: `SocketContext.jsx`, `OrderTimeline.jsx`, `NotificationDropdown.jsx`, `ChatWindow.jsx`
-- Buyer/Shared Pages: `OrdersPage.jsx`, `OrderDetailPage.jsx`, `MessagesPage.jsx`, `ReviewsPage.jsx`, `NotificationsPage.jsx`
+- Buyer/Shared Pages: `OrdersPage.jsx`, `OrderDetailPage.jsx`, `MessagesPage.jsx`, `ActivityPage.jsx` *(Reviews & Notifications)*
 - Supplier Pages: `SupplierOrdersPage.jsx`, `SupplierAnalyticsPage.jsx`
-- Admin Pages: `AdminDashboard.jsx`, `AdminUsersPage.jsx`, `AdminSuppliersPage.jsx`, `AdminProductsPage.jsx`, `AdminGroupOrdersPage.jsx`, `AdminOrdersPage.jsx`
+- Admin Pages: `AdminDashboard.jsx`, `AdminManagePage.jsx` *(Users, Suppliers, Products, Group Orders, Orders)*

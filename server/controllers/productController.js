@@ -1,6 +1,6 @@
 // Part 2 (Arjun) - Product CRUD APIs & MongoDB Integration
 const Product = require('../models/Product');
-const ApiError = require('../utils/ApiError');
+const { ApiError } = require('../middleware/errorMiddleware');
 
 // GET /api/products
 const listProducts = async (req, res, next) => {

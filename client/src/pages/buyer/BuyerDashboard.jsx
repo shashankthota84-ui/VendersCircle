@@ -12,12 +12,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import DashboardLayout from '../../layouts/DashboardLayout';
-import Card from '../../components/Card';
-import Button from '../../components/Button';
-import ProgressBar from '../../components/ProgressBar';
-import Badge from '../../components/Badge';
-import EmptyState from '../../components/EmptyState';
-import { DashboardSkeleton } from '../../components/LoadingSpinner';
+import { Card, Button, ProgressBar, Badge, EmptyState, DashboardSkeleton } from '../../components/UI';
 import CreateGroupModal from '../../components/CreateGroupModal';
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';

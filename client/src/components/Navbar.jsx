@@ -2,8 +2,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, ArrowRight } from 'lucide-react';
-import BrandLogo from './BrandLogo';
-import Button from './Button';
+import { BrandLogo, Button } from './UI';
 import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {

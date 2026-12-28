@@ -1,8 +1,7 @@
 // Part 5 (Shashank) - Supplier Bidding & Scoring Algorithm
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
-import Modal from './Modal';
-import Button from './Button';
+import { Modal, Button } from './UI';
 import api from '../services/api';
 import { formatINR } from '../utils/formatters';
 

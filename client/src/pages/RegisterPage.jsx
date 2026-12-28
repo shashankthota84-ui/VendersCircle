@@ -3,9 +3,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Building2, MapPin, Phone, Store, Truck, User, Mail, Lock } from 'lucide-react';
-import BrandLogo from '../components/BrandLogo';
-import Button from '../components/Button';
-import Card from '../components/Card';
+import { BrandLogo, Button, Card } from '../components/UI';
 import { useAuth } from '../context/AuthContext';
 
 export default function RegisterPage() {

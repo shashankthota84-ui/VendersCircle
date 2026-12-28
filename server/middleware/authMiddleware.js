@@ -1,7 +1,7 @@
 // Part 3 (Pravallika) - Authentication, JWT & Authorization
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
-const ApiError = require('../utils/ApiError');
+const { ApiError } = require('./errorMiddleware');
 
 /**
  * Verify JWT from Authorization: Bearer <token> header and attach req.user (without password)

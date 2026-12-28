@@ -6,8 +6,8 @@ This folder contains the **React.js + Vite + Tailwind CSS** Single Page Applicat
 
 ## 6-Part Division
 
-- **Part 1 — Server Setup, Configuration & Error Handling (`vite.config.js`, `tailwind.config.js`, `postcss.config.js`, `src/main.jsx`, `src/index.css`, `src/App.jsx`, `src/services/api.js`, `src/layouts/DashboardLayout.jsx`, `src/pages/LandingPage.jsx`, core UI components)**
-  - Tailwind agricultural theme tokens, Axios instance with JWT interceptor, responsive drawer layout, and shared UI primitives (`Button`, `Card`, `Modal`, `Badge`, `Avatar`, `ProgressBar`, `SearchBar`, `ConfirmDialog`).
+- **Part 1 — Server Setup, Configuration & Error Handling (`vite.config.js`, `tailwind.config.js`, `postcss.config.js`, `src/main.jsx`, `src/index.css`, `src/App.jsx`, `src/services/api.js`, `src/layouts/DashboardLayout.jsx`, `src/pages/LandingPage.jsx`, `src/components/UI.jsx`, `Navbar.jsx`, `Footer.jsx`)**
+  - Tailwind agricultural theme tokens, Axios instance with JWT interceptor, responsive drawer layout, and consolidated UI kit (`UI.jsx`).
 - **Part 2 — Product CRUD APIs & MongoDB Integration (`src/components/ProductCard.jsx`, `src/pages/MarketplacePage.jsx`, `src/pages/supplier/SupplierProductsPage.jsx`)**
   - Product catalog cards, search/filter marketplace, and supplier Add/Edit/Delete product modals.
 - **Part 3 — Authentication, JWT & Authorization (`src/context/AuthContext.jsx`, `src/routes/ProtectedRoute.jsx`, `src/pages/LoginPage.jsx`, `RegisterPage.jsx`, `ForgotPasswordPage.jsx`, `ProfilePage.jsx`, `SuppliersPage.jsx`, `SupplierDetailPage.jsx`, `src/components/SupplierCard.jsx`)**
@@ -16,7 +16,7 @@ This folder contains the **React.js + Vite + Tailwind CSS** Single Page Applicat
   - Creating purchasing circles, joining circles, participant avatars, and animated progress bars.
 - **Part 5 — Supplier Bidding & Scoring Algorithm (`src/components/BidCard.jsx`, `SubmitBidModal.jsx`, `src/pages/supplier/SupplierDashboard.jsx`, `SupplierOpportunitiesPage.jsx`, `SupplierBidsPage.jsx`)**
   - Competitive bid submission modal, score-ranked bid comparison, and supplier opportunity/bid management.
-- **Part 6 — Order Management, Admin & Real-time Communication (`src/context/SocketContext.jsx`, `src/components/OrderTimeline.jsx`, `NotificationDropdown.jsx`, `ChatWindow.jsx`, `OrdersPage.jsx`, `OrderDetailPage.jsx`, `MessagesPage.jsx`, `ReviewsPage.jsx`, `NotificationsPage.jsx`, `src/pages/supplier/SupplierOrdersPage.jsx`, `SupplierAnalyticsPage.jsx`, `src/pages/admin/*`)**
+- **Part 6 — Order Management, Admin & Real-time Communication (`src/context/SocketContext.jsx`, `src/components/OrderTimeline.jsx`, `NotificationDropdown.jsx`, `ChatWindow.jsx`, `OrdersPage.jsx`, `OrderDetailPage.jsx`, `MessagesPage.jsx`, `ActivityPage.jsx`, `src/pages/supplier/SupplierOrdersPage.jsx`, `SupplierAnalyticsPage.jsx`, `src/pages/admin/AdminDashboard.jsx`, `AdminManagePage.jsx`)**
   - 6-stage order tracking timeline, REST-polled notifications & buyer-supplier chat, supplier analytics, and Admin governance dashboard.
 
 ---

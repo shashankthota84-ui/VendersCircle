@@ -3,8 +3,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { CheckCircle2, Sprout } from 'lucide-react';
-import Modal from './Modal';
-import Button from './Button';
+import { Modal, Button } from './UI';
 import api from '../services/api';
 import { PRODUCT_CATEGORIES } from '../utils/formatters';
 

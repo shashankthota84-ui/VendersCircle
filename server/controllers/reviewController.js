@@ -2,7 +2,7 @@
 const Review = require('../models/Review');
 const Order = require('../models/Order');
 const User = require('../models/User');
-const ApiError = require('../utils/ApiError');
+const { ApiError } = require('../middleware/errorMiddleware');
 
 // POST /api/reviews
 const createReview = async (req, res, next) => {
