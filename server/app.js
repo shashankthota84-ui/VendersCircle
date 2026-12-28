@@ -110,17 +110,24 @@ app.get('/api/public/showcase', async (req, res, next) => {
   }
 });
 
-// Mount API routes
-app.use('/api/auth', authRoutes);
-app.use('/api/suppliers', supplierRoutes);
-app.use('/api/products', productRoutes);
-app.use('/api/group-orders', groupOrderRoutes);
-app.use('/api/bids', bidRoutes);
-app.use('/api/orders', orderRoutes);
-app.use('/api/reviews', reviewRoutes);
-app.use('/api/messages', messageRoutes);
-app.use('/api/notifications', notificationRoutes);
-app.use('/api/admin', adminRoutes);
+// Mount API routes (both /api/* and /* so missing /api suffix in client VITE_API_URL never 404s)
+const apiRoutes = [
+  ['/auth', authRoutes],
+  ['/suppliers', supplierRoutes],
+  ['/products', productRoutes],
+  ['/group-orders', groupOrderRoutes],
+  ['/bids', bidRoutes],
+  ['/orders', orderRoutes],
+  ['/reviews', reviewRoutes],
+  ['/messages', messageRoutes],
+  ['/notifications', notificationRoutes],
+  ['/admin', adminRoutes],
+];
+
+for (const [routePath, routerHandler] of apiRoutes) {
+  app.use(`/api${routePath}`, routerHandler);
+  app.use(routePath, routerHandler);
+}
 
 // Error Handling (Module 5)
 app.use(notFound);
