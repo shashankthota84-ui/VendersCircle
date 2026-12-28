@@ -25,13 +25,12 @@ This file maps each team member to their assigned **Part**, **Topic**, **Respons
 - Global `404` & error handling middleware (`ApiError`, `notFound`, `errorHandler`), HTTP request logger (`requestLogger`), and `fs.promises` + `Buffer` error file logging (`server/logs/error.log`).
 - Database seed script (`seedData.js`), automated integration test suite (`api.test.js`), Vite/Tailwind theme setup, Axios client (`api.js`), Landing page, and shared UI kit.
 
-### Files (34)
-**Backend (9):**
+### Files (33)
+**Backend (8):**
 - [server/server.js](server/server.js)
-- [server/app.js](server/app.js)
+- [server/app.js](server/app.js) *(includes inline HTTP request logger & `/api/public/showcase`)*
 - [server/config/db.js](server/config/db.js)
 - [server/middleware/errorMiddleware.js](server/middleware/errorMiddleware.js)
-- [server/middleware/loggerMiddleware.js](server/middleware/loggerMiddleware.js)
 - [server/utils/ApiError.js](server/utils/ApiError.js)
 - [server/utils/fileLogger.js](server/utils/fileLogger.js)
 - [server/seed/seedData.js](server/seed/seedData.js)
@@ -54,13 +53,11 @@ This file maps each team member to their assigned **Part**, **Topic**, **Respons
 - Public showcase endpoint (`GET /api/public/showcase`) connecting live database stats to the Landing page.
 - Frontend Marketplace catalog & Supplier product management UI (Add/Edit/Delete modals).
 
-### Files (8)
-**Backend (5):**
+### Files (6)
+**Backend (3):**
 - [server/models/Product.js](server/models/Product.js)
 - [server/controllers/productController.js](server/controllers/productController.js)
 - [server/routes/productRoutes.js](server/routes/productRoutes.js)
-- [server/controllers/publicController.js](server/controllers/publicController.js)
-- [server/routes/publicRoutes.js](server/routes/publicRoutes.js)
 
 **Frontend (3):**
 - [client/src/components/ProductCard.jsx](client/src/components/ProductCard.jsx)
@@ -158,8 +155,8 @@ This file maps each team member to their assigned **Part**, **Topic**, **Respons
 ### Files (33)
 **Backend (16):**
 - Models: `Order.js`, `Review.js`, `Message.js`, `Notification.js`
-- Services & Utils: `server/services/notificationService.js`, `server/utils/streamExport.js`
-- Controllers: `orderController.js`, `reviewController.js`, `messageController.js`, `notificationController.js`, `adminController.js`
+- Utils: `server/utils/streamExport.js`
+- Controllers: `orderController.js`, `reviewController.js`, `messageController.js`, `notificationController.js` *(includes `createNotification`)*, `adminController.js`
 - Routes: `orderRoutes.js`, `reviewRoutes.js`, `messageRoutes.js`, `notificationRoutes.js`, `adminRoutes.js`
 
 **Frontend (17):**

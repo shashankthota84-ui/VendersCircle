@@ -6,7 +6,7 @@
 
 ## Tech Stack (Strict MERN)
 
-- **Frontend:** React.js + Vite, Tailwind CSS, React Router, Axios, Lucide React, Recharts, Sonner, Framer Motion
+- **Frontend:** React.js + Vite, Tailwind CSS, React Router, Axios, Lucide React, Recharts, Sonner
 - **Backend:** Node.js + Express.js, JWT + bcryptjs, dotenv, cors, built-in `http`, `fs`, `Buffer`, `stream`
 - **Database:** MongoDB Atlas via Mongoose ODM
 

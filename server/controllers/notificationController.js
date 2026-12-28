@@ -63,7 +63,14 @@ const markAllAsRead = async (req, res, next) => {
   }
 };
 
+// Helper to save a notification in MongoDB
+const createNotification = async ({ userId, type, title, message, link = '' }) => {
+  if (!userId) return null;
+  return Notification.create({ userId, type: type || 'general', title, message, link });
+};
+
 module.exports = {
+  createNotification,
   getNotifications,
   markAsRead,
   markAllAsRead,

@@ -6,10 +6,10 @@ This folder powers the **Node.js + Express.js + Mongoose + MongoDB Atlas** backe
 
 ## 6-Part Division
 
-- **Part 1 — Server Setup, Configuration & Error Handling (`server.js`, `app.js`, `config/db.js`, `middleware/errorMiddleware.js`, `middleware/loggerMiddleware.js`, `utils/ApiError.js`, `utils/fileLogger.js`, `seed/seedData.js`, `tests/api.test.js`)**
+- **Part 1 — Server Setup, Configuration & Error Handling (`server.js`, `app.js`, `config/db.js`, `middleware/errorMiddleware.js`, `utils/ApiError.js`, `utils/fileLogger.js`, `seed/seedData.js`, `tests/api.test.js`)**
   - Connects to MongoDB Atlas (`dns.setServers(['8.8.8.8', '1.1.1.1'])` + `mongoose.connect`).
-  - Configures `cors`, `express.json()`, `requestLogger`, `notFound` (`404`), and `errorHandler` with `fs.promises` + `Buffer` logging to `server/logs/error.log`.
-- **Part 2 — Product CRUD APIs & MongoDB Integration (`models/Product.js`, `controllers/productController.js`, `routes/productRoutes.js`, `controllers/publicController.js`, `routes/publicRoutes.js`)**
+  - Configures `cors`, `express.json()`, inline HTTP request logger, `notFound` (`404`), and `errorHandler` with `fs.promises` + `Buffer` logging to `server/logs/error.log`.
+- **Part 2 — Product CRUD APIs & MongoDB Integration (`models/Product.js`, `controllers/productController.js`, `routes/productRoutes.js`)**
   - Full Product CRUD (`GET`, `POST`, `PUT`, `DELETE`) with category/price/location/rating filters, case-insensitive `$regex` search, and `?sort=` sorting.
 - **Part 3 — Authentication, JWT & Authorization (`models/User.js`, `middleware/authMiddleware.js`, `controllers/authController.js`, `routes/authRoutes.js`, `routes/supplierRoutes.js`)**
   - `bcryptjs` password hashing, JWT token signing & verification (`protect`), and RBAC (`requireRole('buyer' | 'supplier' | 'admin')`).

@@ -1,8 +1,12 @@
 // Part 1 (Rishi) - Server Setup, Configuration & Error Handling
 const express = require('express');
 const cors = require('cors');
+const mongoose = require('mongoose');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
-const requestLogger = require('./middleware/loggerMiddleware');
+
+const User = require('./models/User');
+const GroupOrder = require('./models/GroupOrder');
+const Order = require('./models/Order');
 
 const authRoutes = require('./routes/authRoutes');
 const supplierRoutes = require('./routes/supplierRoutes');
@@ -14,7 +18,6 @@ const reviewRoutes = require('./routes/reviewRoutes');
 const messageRoutes = require('./routes/messageRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const adminRoutes = require('./routes/adminRoutes');
-const publicRoutes = require('./routes/publicRoutes');
 
 const app = express();
 
@@ -38,7 +41,17 @@ app.use(
 
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true }));
-app.use(requestLogger);
+
+// Simple HTTP Request Logger Middleware (Module 5)
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on('finish', () => {
+    if (process.env.NODE_ENV !== 'test') {
+      console.log(`[HTTP] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${Date.now() - start}ms)`);
+    }
+  });
+  next();
+});
 
 // Root & Health check
 app.get('/', (req, res) => {
@@ -47,7 +60,6 @@ app.get('/', (req, res) => {
     service: 'VendorCircle API',
     status: 'running',
     health: '/api/health',
-    docs: 'Use /api/* endpoints (e.g., /api/auth/login, /api/group-orders, /api/products)',
   });
 });
 
@@ -58,6 +70,38 @@ app.get('/api/health', (req, res) => {
     status: 'healthy',
     timestamp: new Date().toISOString(),
   });
+});
+
+// Public landing page showcase endpoint
+app.get('/api/public/showcase', async (req, res, next) => {
+  try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.json({ success: true, isLiveDb: false, groupOrders: [], stats: null });
+    }
+    const [groupOrders, businesses, suppliers, orders] = await Promise.all([
+      GroupOrder.find({ status: { $in: ['open', 'bidding'] } })
+        .populate('creatorId', 'businessName location')
+        .sort({ createdAt: -1 })
+        .limit(4),
+      User.countDocuments({ role: 'buyer' }),
+      User.find({ role: 'supplier' }).select('rating'),
+      Order.find().select('totalAmount'),
+    ]);
+
+    const totalVolume = orders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+    const avgRating = suppliers.length
+      ? Number((suppliers.reduce((s, u) => s + (u.rating || 0), 0) / suppliers.length).toFixed(1))
+      : 4.8;
+
+    res.json({
+      success: true,
+      isLiveDb: true,
+      groupOrders,
+      stats: { businesses, suppliers: suppliers.length, totalVolume, avgRating },
+    });
+  } catch (error) {
+    next(error);
+  }
 });
 
 // Mount API routes
@@ -71,7 +115,6 @@ app.use('/api/reviews', reviewRoutes);
 app.use('/api/messages', messageRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/admin', adminRoutes);
-app.use('/api/public', publicRoutes);
 
 // Error Handling (Module 5)
 app.use(notFound);

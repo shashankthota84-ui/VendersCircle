@@ -4,7 +4,7 @@ const { ORDER_STATUSES } = require('../models/Order');
 const GroupOrder = require('../models/GroupOrder');
 const User = require('../models/User');
 const ApiError = require('../utils/ApiError');
-const { createNotification } = require('../services/notificationService');
+const { createNotification } = require('./notificationController');
 const { streamOrdersAsCsv } = require('../utils/streamExport');
 
 // GET /api/orders
