@@ -27,14 +27,15 @@ const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .map((u) => u.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
-const isLocalDevOrigin = (origin = '') =>
-  /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+const isTrustedOrigin = (origin = '') =>
+  /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin) ||
+  /^https:\/\/[a-z0-9-]+\.(vercel\.app|onrender\.com)$/i.test(origin);
 
 app.use(
   cors({
     origin: (origin, callback) => {
       const cleanOrigin = (origin || '').replace(/\/+$/, '');
-      if (!origin || allowedOrigins.includes(cleanOrigin) || isLocalDevOrigin(cleanOrigin)) {
+      if (!origin || allowedOrigins.includes(cleanOrigin) || isTrustedOrigin(cleanOrigin)) {
         return callback(null, true);
       }
       return callback(new Error('Not allowed by CORS'));
@@ -72,6 +73,7 @@ app.get('/api/health', (req, res) => {
     success: true,
     service: 'VendorCircle API',
     status: 'healthy',
+    database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
     timestamp: new Date().toISOString(),
   });
 });
