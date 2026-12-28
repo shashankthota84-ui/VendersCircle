@@ -6,7 +6,7 @@ const {
   getMessages,
   sendMessage,
   markMessagesRead,
-} = require('../controllers/messageController');
+} = require('../controllers/commController');
 const { protect } = require('../middleware/authMiddleware');
 
 router.use(protect);

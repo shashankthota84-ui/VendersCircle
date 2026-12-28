@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { ShieldCheck } from 'lucide-react';
 import DashboardLayout from '../../layouts/DashboardLayout';
 import { Badge, Button, Card, CardSkeleton, ConfirmDialog, SearchBar } from '../../components/UI';
-import { useDebounce } from '../../hooks/useDebounce';
+import { useDebounce } from '../../utils/formatters';
 import { formatDate, formatINR } from '../../utils/formatters';
 import api from '../../services/api';
 

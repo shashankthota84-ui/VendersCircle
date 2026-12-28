@@ -3,7 +3,7 @@ const Bid = require('../models/Bid');
 const GroupOrder = require('../models/GroupOrder');
 const Order = require('../models/Order');
 const { ApiError } = require('../middleware/errorMiddleware');
-const { createNotification } = require('./notificationController');
+const { createNotification } = require('./commController');
 
 // POST /api/bids
 const submitBid = async (req, res, next) => {

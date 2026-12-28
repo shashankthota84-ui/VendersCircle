@@ -17,7 +17,7 @@ import {
   Users,
 } from 'lucide-react';
 import DashboardLayout from '../layouts/DashboardLayout';
-import Navbar from '../components/Navbar';
+import { Navbar } from '../components/LayoutChrome';
 import { Card, Badge, Button, ProgressBar, Avatar, Modal, EmptyState, LoadingSpinner } from '../components/UI';
 import BidCard from '../components/BidCard';
 import SubmitBidModal from '../components/SubmitBidModal';

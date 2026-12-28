@@ -1,4 +1,4 @@
-// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
+// Part 3 (Pravallika) - Authentication, JWT & Authorization
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Bell, CheckCheck, Star } from 'lucide-react';

@@ -1,4 +1,4 @@
-// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
+// Part 2 (Arjun) - Product CRUD APIs & MongoDB Integration
 // Consolidated UI Kit: Avatar, Badge, BrandLogo, Button, Card, ConfirmDialog, EmptyState, LoadingSpinner, Modal, ProgressBar, SearchBar
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';

@@ -15,7 +15,6 @@ import GroupOrderDetailPage from './pages/GroupOrderDetailPage';
 import SuppliersPage from './pages/SuppliersPage';
 import SupplierDetailPage from './pages/SupplierDetailPage';
 import OrdersPage from './pages/OrdersPage';
-import OrderDetailPage from './pages/OrderDetailPage';
 import MessagesPage from './pages/MessagesPage';
 import ActivityPage from './pages/ActivityPage';
 import ProfilePage from './pages/ProfilePage';
@@ -61,7 +60,7 @@ export default function App() {
             <Route path="/buyer/dashboard" element={guard(<BuyerDashboard />, ['buyer', 'admin'])} />
             <Route path="/group-orders" element={guard(<GroupPurchasesPage />, ['buyer', 'supplier', 'admin'])} />
             <Route path="/orders" element={guard(<OrdersPage />, ['buyer', 'admin'])} />
-            <Route path="/orders/:id" element={guard(<OrderDetailPage />, ['buyer', 'supplier', 'admin'])} />
+            <Route path="/orders/:id" element={guard(<OrdersPage />, ['buyer', 'supplier', 'admin'])} />
             <Route path="/messages" element={guard(<MessagesPage />)} />
             <Route path="/reviews" element={guard(<ActivityPage mode="reviews" />)} />
             <Route path="/notifications" element={guard(<ActivityPage mode="notifications" />)} />

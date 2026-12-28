@@ -1,12 +1,11 @@
-// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
+// Part 2 (Arjun) - Product CRUD APIs & MongoDB Integration
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, Award, CheckCircle2, Gavel, Leaf, MapPin, PackageCheck,
   ShieldCheck, Sprout, Store, TrendingDown, Truck, Users, Zap,
 } from 'lucide-react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import { Navbar, Footer } from '../components/LayoutChrome';
 import { Button, Card, Badge, ProgressBar } from '../components/UI';
 import api from '../services/api';
 import { formatINR } from '../utils/formatters';

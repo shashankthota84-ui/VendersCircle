@@ -5,7 +5,7 @@ import { Clock, Gavel, MapPin, Sprout, Users } from 'lucide-react';
 import DashboardLayout from '../../layouts/DashboardLayout';
 import { Card, Badge, Button, SearchBar, EmptyState, CardSkeleton } from '../../components/UI';
 import SubmitBidModal from '../../components/SubmitBidModal';
-import { useDebounce } from '../../hooks/useDebounce';
+import { useDebounce } from '../../utils/formatters';
 import { CATEGORIES, formatINR, getDaysRemaining } from '../../utils/formatters';
 import api from '../../services/api';
 

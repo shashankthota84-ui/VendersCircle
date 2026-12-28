@@ -1,12 +1,12 @@
-// Part 3 (Pravallika) - Authentication, JWT & Authorization
+// Part 2 (Arjun) - Product CRUD APIs & MongoDB Integration
 import { useEffect, useState } from 'react';
 import { Truck } from 'lucide-react';
-import Navbar from '../components/Navbar';
+import { Navbar } from '../components/LayoutChrome';
 import DashboardLayout from '../layouts/DashboardLayout';
 import SupplierCard from '../components/SupplierCard';
 import { SearchBar, EmptyState, CardSkeleton } from '../components/UI';
 import { useAuth } from '../context/AuthContext';
-import { useDebounce } from '../hooks/useDebounce';
+import { useDebounce } from '../utils/formatters';
 import api from '../services/api';
 
 export default function SuppliersPage() {

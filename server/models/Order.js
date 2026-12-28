@@ -1,4 +1,4 @@
-// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
+// Part 4 (Abhiram) - Group Order Management
 const mongoose = require('mongoose');
 
 const ORDER_STATUSES = [

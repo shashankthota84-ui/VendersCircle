@@ -1,4 +1,4 @@
-// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
+// Part 5 (Shashank) - Supplier Bidding & Scoring Algorithm
 const mongoose = require('mongoose');
 
 const reviewSchema = new mongoose.Schema(

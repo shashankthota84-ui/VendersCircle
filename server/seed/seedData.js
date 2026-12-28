@@ -1,4 +1,4 @@
-// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
+// Part 2 (Arjun) - Product CRUD APIs & MongoDB Integration
 require('dotenv').config({ path: require('path').join(__dirname, '../.env') });
 const bcrypt = require('bcryptjs');
 const connectDB = require('../config/db');

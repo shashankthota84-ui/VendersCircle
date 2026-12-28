@@ -5,7 +5,7 @@ const {
   getNotifications,
   markAsRead,
   markAllAsRead,
-} = require('../controllers/notificationController');
+} = require('../controllers/commController');
 const { protect } = require('../middleware/authMiddleware');
 
 router.use(protect);

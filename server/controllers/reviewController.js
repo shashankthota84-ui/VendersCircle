@@ -1,4 +1,4 @@
-// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
+// Part 5 (Shashank) - Supplier Bidding & Scoring Algorithm
 const Review = require('../models/Review');
 const Order = require('../models/Order');
 const User = require('../models/User');

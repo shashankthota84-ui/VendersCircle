@@ -1,4 +1,4 @@
-// Part 1 (Rishi) - Server Setup, Configuration & Error Handling
+// Part 2 (Arjun) - Product CRUD APIs & MongoDB Integration
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {

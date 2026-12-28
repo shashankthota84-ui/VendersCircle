@@ -7,7 +7,7 @@ import { Button, SearchBar, EmptyState, CardSkeleton } from '../components/UI';
 import CreateGroupModal from '../components/CreateGroupModal';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
-import { useDebounce } from '../hooks/useDebounce';
+import { useDebounce } from '../utils/formatters';
 import { CATEGORIES } from '../utils/formatters';
 
 export default function GroupPurchasesPage() {

@@ -1,9 +1,9 @@
-// Part 3 (Pravallika) - Authentication, JWT & Authorization
+// Part 2 (Arjun) - Product CRUD APIs & MongoDB Integration
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { MapPin, MessageSquare, PackageCheck, ShieldCheck, Star, Truck } from 'lucide-react';
 import DashboardLayout from '../layouts/DashboardLayout';
-import Navbar from '../components/Navbar';
+import { Navbar } from '../components/LayoutChrome';
 import { Card, Avatar, Badge, Button, LoadingSpinner } from '../components/UI';
 import ProductCard from '../components/ProductCard';
 import CreateGroupModal from '../components/CreateGroupModal';

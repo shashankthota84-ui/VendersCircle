@@ -1,11 +1,11 @@
-// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
+// Part 4 (Abhiram) - Group Order Management
 const { Readable, Transform } = require('stream');
 const Order = require('../models/Order');
 const { ORDER_STATUSES } = require('../models/Order');
 const GroupOrder = require('../models/GroupOrder');
 const User = require('../models/User');
 const { ApiError } = require('../middleware/errorMiddleware');
-const { createNotification } = require('./notificationController');
+const { createNotification } = require('./commController');
 
 // GET /api/orders
 const listOrders = async (req, res, next) => {

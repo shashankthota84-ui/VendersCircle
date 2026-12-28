@@ -1,4 +1,4 @@
-// Part 6 (Manivardhan) - Order Management, Admin & Real-time Communication
+// Part 5 (Shashank) - Supplier Bidding & Scoring Algorithm
 const express = require('express');
 const router = express.Router();
 const { createReview, getMyReviews } = require('../controllers/reviewController');

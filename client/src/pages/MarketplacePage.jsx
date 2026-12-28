@@ -2,14 +2,14 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Filter, Plus, Sprout } from 'lucide-react';
-import Navbar from '../components/Navbar';
+import { Navbar } from '../components/LayoutChrome';
 import DashboardLayout from '../layouts/DashboardLayout';
 import { SearchBar, Button, EmptyState, CardSkeleton } from '../components/UI';
 import ProductCard from '../components/ProductCard';
 import GroupOrderCard from '../components/GroupOrderCard';
 import CreateGroupModal from '../components/CreateGroupModal';
 import { useAuth } from '../context/AuthContext';
-import { useDebounce } from '../hooks/useDebounce';
+import { useDebounce } from '../utils/formatters';
 import { CATEGORIES } from '../utils/formatters';
 import api from '../services/api';
 
